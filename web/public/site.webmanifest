@@ -1,0 +1,10 @@
+{
+  "name": "PocketProf",
+  "short_name": "PocketProf",
+  "description": "Your course's own AI assistant, grounded in your teacher's Google Classroom material.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#eef1f5",
+  "theme_color": "#1b4ddb",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

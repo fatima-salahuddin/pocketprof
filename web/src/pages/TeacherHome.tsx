@@ -1,8 +1,9 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import { Icon } from "../components/icons";
 import { Empty, ErrorNote, Page, Spinner, StatusPill, useLoad } from "../components/ui";
 import { ApiError, del, get, post } from "../lib/api";
-import { relativeTime } from "../lib/format";
+import { courseName, relativeTime } from "../lib/format";
 import type { Course } from "../lib/types";
 
 interface GoogleStatus { configured: boolean; connected: boolean; email: string | null; roster_scope: boolean }
@@ -70,7 +71,7 @@ export default function TeacherHome() {
   return (
     <Page>
       {banner && <div className="note success" role="status">{banner}
-        <button className="icon-btn" onClick={() => setParams({})} aria-label="Dismiss">×</button></div>}
+        <button className="icon-btn" onClick={() => setParams({})} aria-label="Dismiss"><Icon name="close" size={16} /></button></div>}
       {bannerError && <div className="note error" role="alert">Google sign-in failed: {bannerError}</div>}
 
       <div className="page-head">
@@ -79,7 +80,7 @@ export default function TeacherHome() {
           <p className="sub">Link a Google Classroom class and PocketProf reads its posts and files, then keeps up as
             you post more.</p>
         </div>
-        <button className="btn" onClick={() => setShowUpload((s) => !s)}>Course without Classroom</button>
+        <button className="btn" onClick={() => setShowUpload((s) => !s)}><Icon name="plus" size={16} />Course without Classroom</button>
       </div>
 
       {showUpload && <UploadCourseForm onCreated={() => { setShowUpload(false); courses.reload(); }} />}
@@ -117,7 +118,7 @@ export default function TeacherHome() {
                   <li key={g.id}>
                     <div>
                       <strong>{g.name}</strong>{g.section ? <span className="sub"> · {g.section}</span> : null}
-                      <span className="mono"> {g.code}</span>
+                       <span className="join-code">{g.code}</span>
                     </div>
                     {g.code && linked.has(g.code.toLowerCase()) ? (
                       <span className="muted small">Linked</span>
@@ -145,10 +146,13 @@ export default function TeacherHome() {
               <span className="course-code">{c.code}</span>
               <StatusPill status={c.status} />
             </div>
-            <h3>{c.title}</h3>
+            <h3>{courseName(c)}</h3>
             <p className="sub">{c.source === "google" ? "Google Classroom" : "Uploaded material"} · join code{" "}
-              <span className="mono">{c.join_code}</span></p>
-            <p className="meta">{c.n_materials} materials · {c.status === "syncing" ? c.status_msg : `updated ${relativeTime(c.last_synced_at)}`}</p>
+              <span className="join-code">{c.join_code}</span></p>
+            <p className="meta">
+              <span>{c.n_materials} materials · {c.status === "syncing" ? c.status_msg : `updated ${relativeTime(c.last_synced_at)}`}</span>
+              <span className="go"><Icon name="arrow" size={16} /></span>
+            </p>
           </Link>
         ))}
       </div>

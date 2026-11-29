@@ -86,7 +86,7 @@ function CoursesTab() {
           </tbody>
         </table>
       </div>
-      <h2>Configuration arms</h2>
+      <h2 className="section-title">Configuration arms</h2>
       <p className="sub">An arm fixes every tunable setting; its hash is recorded with every sync and evaluation run.</p>
       <div className="arm-grid">
         {arms.data.map((a) => (

@@ -1,8 +1,9 @@
 import { Fragment, useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
+import { Icon } from "../components/icons";
 import { Empty, ErrorNote, Page, Spinner, StatusPill, useLoad } from "../components/ui";
 import { del, get, patch, post, put } from "../lib/api";
-import { plural, relativeTime, shortDate } from "../lib/format";
+import { courseName, plural, relativeTime, shortDate } from "../lib/format";
 import type { Course, ItemStatus, Material, Run } from "../lib/types";
 import PracticeTab from "./TeacherPractice";
 
@@ -44,18 +45,18 @@ export default function TeacherCourse() {
       <p className="crumbs"><Link to="/teacher">My classes</Link> / {c.code}</p>
       <div className="page-head">
         <div>
-          <h1>{c.code} · {c.title}</h1>
-          <p className="sub">
+          <h1><span className="code">{c.code}</span> <span className="h1-name">{courseName(c)}</span></h1>
+          <p className="sub status-line">
             <StatusPill status={c.status} /> {c.status === "syncing" ? c.status_msg :
               `${c.status_msg ?? ""} · ${plural(c.n_chunks, "passage")} · updated ${relativeTime(c.last_synced_at)}`}
           </p>
-          <p className="sub">Students join with <span className="mono">{c.join_code}</span>
+          <p className="sub">Students join with <span className="join-code">{c.join_code}</span>
             {c.gc_link && <> · <a href={c.gc_link} target="_blank" rel="noreferrer">Open on Classroom</a></>}</p>
         </div>
         <div className="actions">
           <Link className="btn" to={`/courses/${c.id}`}>Try it as a student</Link>
           <button className="btn primary" onClick={() => sync()} disabled={c.status === "syncing"}>
-            {c.status === "syncing" ? "Reading..." : "Sync now"}
+            <Icon name="sync" size={16} />{c.status === "syncing" ? "Reading..." : "Sync now"}
           </button>
         </div>
       </div>
@@ -133,7 +134,7 @@ function MaterialTab({ course, onChange }: { course: Course; onChange: () => voi
           <input ref={fileRef} type="file" multiple accept=".pdf,.pptx,.docx,.txt,.md,.csv" /></label>
         <label>Topic<input value={topic} onChange={(e) => setTopic(e.target.value)} placeholder="e.g. Heaps" /></label>
         <label>Week<input type="number" min={1} max={30} value={week} onChange={(e) => setWeek(e.target.value)} /></label>
-        <button className="btn primary" disabled={busy}>{busy ? "Uploading..." : "Upload"}</button>
+        <button className="btn primary" disabled={busy}><Icon name="upload" size={16} />{busy ? "Uploading..." : "Upload"}</button>
         <ErrorNote error={error} />
       </form>
 
@@ -239,7 +240,7 @@ function QuestionsTab({ courseId }: { courseId: number }) {
         <strong>Anonymous by design.</strong> You see what was asked, never who asked it. Topic summaries appear
         only once at least {sig.data?.min_cohort ?? 5} different students have asked about a topic.
       </div>
-      <h2>Topics students ask about</h2>
+      <h2 className="section-title">Topics students ask about</h2>
       {!sig.data ? <Spinner /> : sig.data.rows.length === 0 ? (
         <Empty title="Not enough students yet">
           {sig.data.total_questions} questions from {plural(sig.data.total_students, "student")} so far. Summaries need
@@ -256,7 +257,7 @@ function QuestionsTab({ courseId }: { courseId: number }) {
           </table>
         </div>
       )}
-      <h2>Recent questions</h2>
+      <h2 className="section-title">Recent questions</h2>
       <p className="sub">Questions the material didn't cover show you what to post next.</p>
       {!qs.data ? <Spinner /> : qs.data.length === 0 ? <Empty title="No questions yet" /> : (
         <div className="table-wrap">
@@ -264,7 +265,7 @@ function QuestionsTab({ courseId }: { courseId: number }) {
             <thead><tr><th>Question</th><th>Answered from material</th><th>Week</th><th>When</th></tr></thead>
             <tbody>{qs.data.map((q, i) => (
               <tr key={i}><td>{q.question}</td>
-                <td><span className={`pill pill-${q.outcome === "answered" ? "indexed" : q.outcome === "refused" ? "skipped" : "new"}`}>
+                <td><span className={`pill pill-${q.outcome === "answered" ? "proof" : q.outcome === "refused" ? "error" : "new"}`}>
                   {label[q.outcome] ?? q.outcome}</span></td>
                 <td>{q.week ?? "–"}</td><td>{relativeTime(q.ts)}</td></tr>
             ))}</tbody>

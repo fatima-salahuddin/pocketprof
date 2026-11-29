@@ -2,13 +2,45 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { ApiError, logout } from "../lib/api";
 import { useAuth } from "../lib/auth";
+import { courseName } from "../lib/format";
+import type { Course } from "../lib/types";
+import { Icon, Mark } from "./icons";
 
 export function Brand() {
   return (
     <Link to="/" className="brand" aria-label="PocketProf home">
-      <span className="brand-mark" aria-hidden="true">P</span>
+      <Mark />
       <span className="brand-name">PocketProf</span>
     </Link>
+  );
+}
+
+type Theme = "light" | "dark";
+
+function currentTheme(): Theme {
+  const set = document.documentElement.dataset.theme;
+  if (set === "light" || set === "dark") return set;
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
+/** Follows the system scheme until the reader picks one; the choice is kept on this device. */
+export function ThemeToggle() {
+  const [theme, setTheme] = useState<Theme>(currentTheme);
+  const next: Theme = theme === "dark" ? "light" : "dark";
+  function flip() {
+    document.documentElement.dataset.theme = next;
+    try {
+      localStorage.setItem("pp-theme", next);
+    } catch {
+      // Private browsing can refuse storage; the theme still applies for this visit.
+    }
+    setTheme(next);
+  }
+  return (
+    <button type="button" className="icon-btn" onClick={flip} aria-label={`Switch to the ${next} theme`}
+            title={`Switch to the ${next} theme`}>
+      <Icon name={theme === "dark" ? "sun" : "moon"} />
+    </button>
   );
 }
 
@@ -25,15 +57,22 @@ export function TopBar({ children }: { children?: ReactNode }) {
         {user?.role === "admin" && <NavLink to="/admin">Administration</NavLink>}
         {children}
       </nav>
-      {user && (
-        <div className="who">
-          <span className="who-name">{user.name}</span>
-          <span className="role-tag">{user.role}</span>
-          <button className="btn ghost small" onClick={async () => { await logout(); nav("/login"); }}>
-            Sign out
+      <div className="topbar-tools">
+        {user && (
+          <div className="who">
+            <span className="who-name">{user.name}</span>
+            <span className="role-tag">{user.role}</span>
+          </div>
+        )}
+        <ThemeToggle />
+        {user && (
+          <button className="btn small on-shell" aria-label="Sign out"
+                  onClick={async () => { await logout(); nav("/login"); }}>
+            <Icon name="signout" size={16} />
+            <span className="hide-sm">Sign out</span>
           </button>
-        </div>
-      )}
+        )}
+      </div>
     </header>
   );
 }
@@ -44,6 +83,16 @@ export function Page({ children, wide }: { children: ReactNode; wide?: boolean }
       <TopBar />
       <main className={wide ? "page wide" : "page"}>{children}</main>
     </>
+  );
+}
+
+/** A full-height work area under the top bar: the ask, notes and practice screens scroll inside it. */
+export function Workspace({ children }: { children: ReactNode }) {
+  return (
+    <div className="workspace">
+      <TopBar />
+      {children}
+    </div>
   );
 }
 
@@ -59,8 +108,10 @@ export function ErrorNote({ error }: { error: unknown }) {
   const p = error instanceof ApiError ? error.problem : null;
   return (
     <div className="note error" role="alert">
-      <strong>{p?.title && p.title !== "Error" ? p.title : "Something went wrong"}.</strong>{" "}
-      {p?.detail ?? String(error)}
+      <p>
+        <strong>{p?.title && p.title !== "Error" ? p.title : "Something went wrong"}.</strong>{" "}
+        {p?.detail ?? String(error)}
+      </p>
       {p?.errors?.length ? (
         <ul>
           {p.errors.slice(0, 8).map((e, i) => (
@@ -76,7 +127,7 @@ export function Empty({ title, children }: { title: string; children?: ReactNode
   return (
     <div className="empty">
       <p className="empty-title">{title}</p>
-      {children}
+      {children ? <p className="empty-body">{children}</p> : null}
     </div>
   );
 }
@@ -118,5 +169,31 @@ export function CourseNav({ courseId, active }: { courseId: number; active: "ask
         </Link>
       ))}
     </nav>
+  );
+}
+
+/** The header of a class workspace: the class code at display scale, what this screen does, and the class tabs. */
+export function CourseHead({ course, sub, active, drawer, children }: {
+  course: Course; sub: string; active: "ask" | "notes" | "practice";
+  drawer?: { label: string; onToggle: () => void }; children?: ReactNode;
+}) {
+  return (
+    <header className="conv-head">
+      <div className="conv-id">
+        <h1 className="conv-title">
+          <span className="code">{course.code}</span> <span className="conv-name">{courseName(course)}</span>
+        </h1>
+        <p className="sub">{sub}</p>
+      </div>
+      <div className="head-tools">
+        {drawer && (
+          <button className="btn small threads-toggle" onClick={drawer.onToggle} aria-label={drawer.label}>
+            <Icon name="menu" size={16} /><span className="hide-sm">{drawer.label}</span>
+          </button>
+        )}
+        <CourseNav courseId={course.id} active={active} />
+        {children}
+      </div>
+    </header>
   );
 }

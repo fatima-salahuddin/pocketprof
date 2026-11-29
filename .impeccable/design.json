@@ -1,0 +1,476 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-16T05:54:18+00:00",
+  "title": "Design System: PocketProf",
+  "extensions": {
+    "colorMeta": {
+      "wall": {
+        "role": "neutral",
+        "displayName": "Wall",
+        "canonical": "#eef1f5",
+        "dark": "#0e1217",
+        "tonalRamp": [
+          "#21252c",
+          "#334257",
+          "#4a607d",
+          "#627da2",
+          "#889db9",
+          "#afbdd0",
+          "#d6dbe0",
+          "#f0f2f4"
+        ]
+      },
+      "board": {
+        "role": "neutral",
+        "displayName": "Board",
+        "canonical": "#ffffff",
+        "dark": "#171c24",
+        "tonalRamp": [
+          "#262626",
+          "#454545",
+          "#636363",
+          "#828282",
+          "#a1a1a1",
+          "#bfbfbf",
+          "#dbdbdb",
+          "#f2f2f2"
+        ]
+      },
+      "board-inset": {
+        "role": "neutral",
+        "displayName": "Board Inset",
+        "canonical": "#f5f7fa",
+        "dark": "#1e242e",
+        "tonalRamp": [
+          "#1f252d",
+          "#2e405c",
+          "#425d85",
+          "#587aac",
+          "#819ac0",
+          "#aabbd4",
+          "#d5dae2",
+          "#f0f2f5"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#15181e",
+        "dark": "#eef1f5",
+        "tonalRamp": [
+          "#23252a",
+          "#394151",
+          "#525e75",
+          "#6c7b98",
+          "#909bb1",
+          "#b4bbcb",
+          "#d8dadf",
+          "#f1f2f3"
+        ]
+      },
+      "ink-secondary": {
+        "role": "neutral",
+        "displayName": "Ink Secondary",
+        "canonical": "#39424e",
+        "dark": "#c3cad4",
+        "tonalRamp": [
+          "#23262a",
+          "#3a4350",
+          "#546173",
+          "#6f7f95",
+          "#929faf",
+          "#b5bec9",
+          "#d8dbde",
+          "#f1f2f3"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Ink Muted",
+        "canonical": "#5a6472",
+        "dark": "#97a1ae",
+        "tonalRamp": [
+          "#242629",
+          "#3d434d",
+          "#58616f",
+          "#738091",
+          "#969fac",
+          "#b8bec7",
+          "#d9dbde",
+          "#f1f2f3"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#c9d1da",
+        "dark": "#343d4a",
+        "tonalRamp": [
+          "#22262a",
+          "#384452",
+          "#516276",
+          "#6b8199",
+          "#8fa0b2",
+          "#b3bfcb",
+          "#d8dbdf",
+          "#f1f2f4"
+        ]
+      },
+      "rule-soft": {
+        "role": "neutral",
+        "displayName": "Rule Soft",
+        "canonical": "#e1e6ec",
+        "dark": "#262e39",
+        "tonalRamp": [
+          "#22262b",
+          "#354354",
+          "#4d617a",
+          "#66809e",
+          "#8b9fb6",
+          "#b1bece",
+          "#d7dbe0",
+          "#f1f2f4"
+        ]
+      },
+      "rule-control": {
+        "role": "neutral",
+        "displayName": "Rule Control",
+        "canonical": "#7f8a99",
+        "dark": "#6b7686",
+        "tonalRamp": [
+          "#242629",
+          "#3d444d",
+          "#58626f",
+          "#748090",
+          "#969fab",
+          "#b8bec6",
+          "#d9dbde",
+          "#f1f2f3"
+        ]
+      },
+      "marker-blue": {
+        "role": "primary",
+        "displayName": "Marker Blue",
+        "canonical": "#1b4ddb",
+        "dark": "#8aabff",
+        "tonalRamp": [
+          "#161e37",
+          "#0f2b7b",
+          "#163eb1",
+          "#2153e4",
+          "#577dea",
+          "#8da7f1",
+          "#ccd4eb",
+          "#edf0f8"
+        ]
+      },
+      "marker-blue-deep": {
+        "role": "primary",
+        "displayName": "Marker Blue Deep",
+        "canonical": "#153fb8",
+        "dark": "#a9c1ff",
+        "tonalRamp": [
+          "#161e37",
+          "#0e2a7c",
+          "#143db3",
+          "#1f52e5",
+          "#567cec",
+          "#8da7f2",
+          "#ccd4eb",
+          "#edf0f8"
+        ]
+      },
+      "marker-green": {
+        "role": "secondary",
+        "displayName": "Marker Green",
+        "canonical": "#0b7d47",
+        "dark": "#55d290",
+        "tonalRamp": [
+          "#153827",
+          "#0b7f48",
+          "#10b768",
+          "#19eb88",
+          "#52f0a5",
+          "#8af5c2",
+          "#cbecdc",
+          "#ecf8f3"
+        ]
+      },
+      "marker-green-wash": {
+        "role": "secondary",
+        "displayName": "Marker Green Wash",
+        "canonical": "#e3f4ea",
+        "dark": "#12301f",
+        "tonalRamp": [
+          "#1d2f25",
+          "#276340",
+          "#388f5c",
+          "#4cb978",
+          "#78ca99",
+          "#a3dbba",
+          "#d3e4da",
+          "#eff5f2"
+        ]
+      },
+      "marker-red": {
+        "role": "tertiary",
+        "displayName": "Marker Red",
+        "canonical": "#cf2b23",
+        "dark": "#ff8f85",
+        "tonalRamp": [
+          "#351917",
+          "#761814",
+          "#aa231d",
+          "#db3229",
+          "#e4645e",
+          "#ed9692",
+          "#e9cfcd",
+          "#f7eeed"
+        ]
+      },
+      "marker-red-wash": {
+        "role": "tertiary",
+        "displayName": "Marker Red Wash",
+        "canonical": "#fdebe9",
+        "dark": "#3a1917",
+        "tonalRamp": [
+          "#381815",
+          "#7e170b",
+          "#b62111",
+          "#ea2f1a",
+          "#ef6252",
+          "#f4958a",
+          "#eccecb",
+          "#f8eeec"
+        ]
+      },
+      "on-shell-soft": {
+        "role": "primary",
+        "displayName": "On-Shell Soft",
+        "canonical": "#d6e0ff",
+        "dark": "#c5d1ff",
+        "tonalRamp": [
+          "#111b3b",
+          "#00228a",
+          "#0031c7",
+          "#0542ff",
+          "#4270ff",
+          "#809fff",
+          "#c8d1ef",
+          "#ebeff9"
+        ]
+      },
+      "mark-box": {
+        "role": "secondary",
+        "displayName": "Mark Box Green",
+        "canonical": "#6fe3a6",
+        "dark": "#6fe3a6",
+        "tonalRamp": [
+          "#183426",
+          "#167342",
+          "#20a760",
+          "#2ed67e",
+          "#61e09d",
+          "#94eabd",
+          "#cee9db",
+          "#eef7f2"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page titles."
+      },
+      "class-code": {
+        "displayName": "Class code",
+        "purpose": "The class code in workspace headers and class cards."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section and card headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Sub-headings and empty-state titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Interface text."
+      },
+      "reading": {
+        "displayName": "Reading",
+        "purpose": "Answers and notes, held to a 60ch column."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Tags, table headers and list labels; sentence case, no tracking."
+      }
+    },
+    "shadows": [
+      {
+        "name": "lift",
+        "value": "0 18px 40px -14px rgba(21, 24, 30, 0.3), 0 2px 6px rgba(21, 24, 30, 0.08)",
+        "purpose": "Only on a surface that slides over the page: the rail drawer and the sources overlay or sheet on small screens."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Drawer slides and the source box ruling in."
+      },
+      {
+        "name": "rule-in",
+        "value": "clip-path: inset(0 100% 0 0) to inset(0), 0.45s",
+        "purpose": "The one authored moment: the green box drawing around an opened source."
+      },
+      {
+        "name": "state",
+        "value": "0.12s",
+        "purpose": "Colour and border changes on hover."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "rail-folds-with-sources",
+        "value": "1280px"
+      },
+      {
+        "name": "drawers",
+        "value": "960px"
+      },
+      {
+        "name": "phone",
+        "value": "640px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one main action of a form or bar.",
+      "html": "<button class=\"ds-btn-primary\">Ask</button>",
+      "css": ".ds-btn-primary { font: 600 16px/1.2 Figtree, system-ui, sans-serif; min-height: 40px; padding: 0 16px; border: 1px solid var(--blue, #1b4ddb); border-radius: 2px; background: var(--blue, #1b4ddb); color: var(--on-blue, #fff); cursor: pointer; transition: background-color .12s, border-color .12s; } .ds-btn-primary:hover { background: var(--blue-deep, #153fb8); border-color: var(--blue-deep, #153fb8); } .ds-btn-primary:focus-visible { outline: 2px solid var(--focus, #1b4ddb); outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Supporting actions; the border turns ink on hover.",
+      "html": "<button class=\"ds-btn\">Download PDF</button>",
+      "css": ".ds-btn { font: 600 16px/1.2 Figtree, system-ui, sans-serif; min-height: 40px; padding: 0 16px; border: 1px solid var(--rule-3, #7f8a99); border-radius: 2px; background: var(--board, #fff); color: var(--ink, #15181e); cursor: pointer; transition: background-color .12s, border-color .12s; } .ds-btn:hover { border-color: var(--ink, #15181e); background: var(--board-2, #f5f7fa); } .ds-btn:focus-visible { outline: 2px solid var(--focus, #1b4ddb); outline-offset: 2px; }"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Destructive actions.",
+      "html": "<button class=\"ds-btn-danger\">Delete course</button>",
+      "css": ".ds-btn-danger { font: 600 16px/1.2 Figtree, system-ui, sans-serif; min-height: 40px; padding: 0 16px; border: 1px solid var(--red, #cf2b23); border-radius: 2px; background: transparent; color: var(--red, #cf2b23); cursor: pointer; } .ds-btn-danger:hover { background: var(--red-wash, #fdebe9); } .ds-btn-danger:focus-visible { outline: 2px solid var(--focus, #1b4ddb); outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "White field with a control-grey border; blue on focus.",
+      "html": "<input class=\"ds-input\" placeholder=\"e.g. ittixrzv\">",
+      "css": ".ds-input { font: 400 16px/1.4 Figtree, system-ui, sans-serif; width: 260px; min-height: 40px; padding: 8px 12px; border: 1px solid var(--rule-3, #7f8a99); border-radius: 2px; background: var(--board, #fff); color: var(--ink, #15181e); } .ds-input::placeholder { color: var(--ink-3, #5a6472); } .ds-input:hover { border-color: var(--ink-3, #5a6472); } .ds-input:focus-visible { border-color: var(--blue, #1b4ddb); outline: 2px solid var(--focus, #1b4ddb); outline-offset: 0; }"
+    },
+    {
+      "name": "Source Mark",
+      "kind": "custom",
+      "refersTo": "source-mark",
+      "description": "The signature: a green ruled box that fills when its source is open.",
+      "html": "<button class=\"ds-cite\">S1</button> <button class=\"ds-cite ds-cite-on\">S2</button>",
+      "css": ".ds-cite { display: inline-grid; place-items: center; min-width: 28px; height: 24px; padding: 0 4px; border: 2px solid var(--green, #0b7d47); border-radius: 2px; background: transparent; color: var(--green, #0b7d47); font: 700 12px/1 Figtree, system-ui, sans-serif; font-variant-numeric: tabular-nums; cursor: pointer; } .ds-cite:hover, .ds-cite-on { background: var(--green, #0b7d47); color: var(--on-green, #fff); } .ds-cite:focus-visible { outline: 2px solid var(--focus, #1b4ddb); outline-offset: 2px; }"
+    },
+    {
+      "name": "Status Tag",
+      "kind": "chip",
+      "refersTo": "status-tag",
+      "description": "A ruled tag; the ink names the state and the word says it.",
+      "html": "<span class=\"ds-tag\">Ready</span> <span class=\"ds-tag ds-tag-red\">Needs attention</span> <span class=\"ds-tag ds-tag-muted\">Skipped</span> <span class=\"ds-tag ds-tag-green\">Week 4</span>",
+      "css": ".ds-tag { display: inline-flex; align-items: center; padding: 1px 8px; border: 1px solid currentColor; border-radius: 2px; background: var(--board, #fff); color: var(--ink-2, #39424e); font: 700 12px/1.5 Figtree, system-ui, sans-serif; white-space: nowrap; } .ds-tag { color: var(--ink, #15181e); } .ds-tag-green { color: var(--green, #0b7d47); background: var(--green-wash, #e3f4ea); } .ds-tag-red { color: var(--red, #cf2b23); background: var(--red-wash, #fdebe9); } .ds-tag-muted { color: var(--ink-3, #5a6472); border-style: dashed; }"
+    },
+    {
+      "name": "Class Card",
+      "kind": "card",
+      "refersTo": "board",
+      "description": "A board on the wall: the class code large, then title and status.",
+      "html": "<a class=\"ds-card\" href=\"#\"><span class=\"ds-card-top\"><span class=\"ds-card-code\">CS-2001</span><span class=\"ds-card-tag\">Ready</span></span><span class=\"ds-card-title\">Data Structures</span><span class=\"ds-card-sub\">8 materials</span></a>",
+      "css": ".ds-card { display: flex; flex-direction: column; width: 300px; padding: 20px; border: 1px solid var(--rule, #c9d1da); border-radius: 4px; background: var(--board, #fff); color: var(--ink, #15181e); text-decoration: none; transition: border-color .12s, box-shadow .12s; } .ds-card:hover { border-color: var(--ink, #15181e); box-shadow: inset 0 0 0 1px var(--ink, #15181e); } .ds-card:focus-visible { outline: 2px solid var(--focus, #1b4ddb); outline-offset: 2px; } .ds-card-top { display: flex; justify-content: space-between; align-items: center; } .ds-card-code { font: 800 26px/1 Bricolage Grotesque, Figtree, system-ui, sans-serif; letter-spacing: -0.025em; } .ds-card-tag { padding: 1px 8px; border: 1px solid currentColor; border-radius: 2px; background: var(--board, #fff); color: var(--ink, #15181e); font: 700 12px/1.5 Figtree, system-ui, sans-serif; } .ds-card-title { margin-top: 12px; font: 600 17px/1.3 Figtree, system-ui, sans-serif; } .ds-card-sub { margin-top: 12px; font: 400 13px/1.4 Figtree, system-ui, sans-serif; color: var(--ink-3, #5a6472); }"
+    },
+    {
+      "name": "Top Bar",
+      "kind": "nav",
+      "refersTo": "top-bar",
+      "description": "The blue shell: mark, wordmark and links; the current link has a white stroke along the bottom.",
+      "html": "<nav class=\"ds-bar\"><svg width=\"28\" height=\"28\" viewBox=\"0 0 32 32\" aria-hidden=\"true\"><path fill=\"#fff\" fill-rule=\"evenodd\" d=\"M7 5h18v16H12v6H7V5Zm5 5v6h8v-6h-8Z\"/><rect x=\"12\" y=\"10\" width=\"8\" height=\"6\" fill=\"#6fe3a6\"/></svg><span class=\"ds-bar-name\">PocketProf</span><a class=\"ds-bar-link ds-bar-on\" href=\"#\">My classes</a><a class=\"ds-bar-link\" href=\"#\">Teaching style</a></nav>",
+      "css": ".ds-bar { display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 24px; background: var(--shell, #1b4ddb); color: #fff; } .ds-bar-name { margin-right: 10px; font: 800 20px/1 Bricolage Grotesque, Figtree, system-ui, sans-serif; letter-spacing: -0.02em; } .ds-bar-link { display: inline-flex; align-items: center; height: 100%; padding: 0 12px; border-block: 3px solid transparent; color: var(--on-shell-2, #d6e0ff); font: 600 15px/1 Figtree, system-ui, sans-serif; text-decoration: none; } .ds-bar-link:hover { color: #fff; } .ds-bar-on { color: #fff; border-bottom-color: #fff; } .ds-bar-link:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Board & Marker",
+    "overview": "PocketProf looks like the class whiteboard after a good lecture: a bright board on a cool wall, a handful of marker inks, and the important results boxed. It is a working tool first. Students, teachers and administrators should find everything where a study tool keeps it; the world shows up only in the type, the palette, the density and one signature move.\n\nEvery ink has exactly one job. Ink black is text, structure, selection and every routine status. Marker blue is the shell and every action. Marker green means \"from your class material\" and \"right\". Marker red means \"not in the class material\", \"not right\", failed and destructive. Because the jobs never overlap, a student can read the state of a screen from its colour and still find a word beside every colour that says the same thing.\n\nThe signature is the boxed result. A source mark is a small green ruled box; it fills when its source is open, and the open source card takes the same box, ruled in once from left to right. Selection anywhere is a 2px ink box. Nothing is a pill, nothing glows, and nothing is drawn to look hand-made.",
+    "keyCharacteristics": [
+      "A marker-blue top bar is the only large field of colour; work surfaces are white boards with hairline edges on a cool grey wall.",
+      "Near-square corners everywhere (2px on marks and controls, 4px on boards).",
+      "Class codes and week numbers are set large in the display face; hierarchy comes from scale, not decoration.",
+      "Flat surfaces. Depth appears only when something slides over the page.",
+      "One authored motion: the source box ruling in."
+    ],
+    "rules": [
+      {
+        "name": "The One Ink, One Job Rule",
+        "body": "Blue acts, green is backed by the class material, red is not backed or has failed, ink selects and reports routine status. A colour is never borrowed for decoration or for a second meaning.",
+        "section": "colors"
+      },
+      {
+        "name": "The Quiet Success Rule",
+        "body": "Ready, Indexed, Done, Reading and Due are ink tags. Only an exception takes colour, so a failed row is the one thing that stands out in a full table.",
+        "section": "colors"
+      },
+      {
+        "name": "The Label Beside the Ink Rule",
+        "body": "Colour never carries a state alone. Every tag, box and verdict has its word.",
+        "section": "colors"
+      },
+      {
+        "name": "The Scale Rule",
+        "body": "The class code is the largest thing in a class workspace. Emphasis comes from size and weight; there is no gradient text, no tracked capitals, no eyebrow above a heading.",
+        "section": "typography"
+      },
+      {
+        "name": "The Mono Is For Codes Rule",
+        "body": "Monospace appears only on join codes, config hashes and code, never as a \"technical\" costume.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Board Rule",
+        "body": "Nothing at rest has a shadow. If it is not sliding over other content, it is flat.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep each ink to its job: blue for actions and the shell, green for \"from the class material\" and right, red for \"not in the material\" and wrong, ink for selection.",
+      "Do put a word beside every colour-coded state.",
+      "Do use the 2px box for selection and for the open source, and hairlines for everything else.",
+      "Do set class codes and week numbers large in the display face.",
+      "Do keep boards flat; reserve the lift shadow for drawers and overlays.",
+      "Do keep answers and notes to a 60ch column, about 70 characters a line.",
+      "Do keep routine status in ink, so that red is the only tag colour a table ever needs."
+    ],
+    "donts": [
+      "Don't bring back cream paper, dark green or serif headings; that identity was replaced in full.",
+      "Don't make it playful or childish: no mascots, no handwriting fonts, no hand-drawn wobble.",
+      "Don't use the generic AI look: no purple gradients, no glowing dark mode, no sparkle icons.",
+      "Don't let it go cold and corporate or flatten into a plain university portal: keep the blue shell, the boxed marks and the large class codes.",
+      "Don't use pills, glows, gradient text, or a coloured stripe down one side of a card.",
+      "Don't put a label or tag above a heading; the heading leads and its details follow.",
+      "Don't stand a text glyph in for an icon; use the authored 2px-stroke set in `web/src/components/icons.tsx`."
+    ]
+  }
+}

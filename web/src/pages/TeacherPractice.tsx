@@ -1,7 +1,8 @@
 import { useState, type FormEvent } from "react";
+import { Icon } from "../components/icons";
 import { Empty, ErrorNote, Spinner, useLoad } from "../components/ui";
 import { download, get, patch, post } from "../lib/api";
-import { plural, relativeTime } from "../lib/format";
+import { flowText, plural, relativeTime } from "../lib/format";
 import type { ItemKind, ItemStatus, NotesOptions, PracticeItem } from "../lib/types";
 
 const LETTERS = ["A", "B", "C", "D"];
@@ -57,7 +58,7 @@ export default function PracticeTab({ courseId, onCounts }: { courseId: number; 
           ))}
         </div>
         {counts && counts.released + counts.validated > 0 && (
-          <button className="btn small" onClick={paper}>Practice paper with answer key (PDF)</button>
+          <button className="btn small" onClick={paper}><Icon name="download" size={16} />Practice paper with answer key (PDF)</button>
         )}
       </div>
       <ErrorNote error={error ?? queue.error ?? list.error} />
@@ -161,17 +162,20 @@ function ReviewCard({ item, onChange }: { item: PracticeItem; onChange: () => vo
   }
 
   const editable = item.status === "draft" || item.status === "validated";
+  const meta = (
+    <p className="q-meta">
+      <span className="pill">{KIND_LABEL[item.kind]}</span>
+      <span>{item.topic ?? "General"}{item.week ? ` · Week ${item.week}` : ""}</span>
+      {item.edited && <span className="pill">edited</span>}
+      <span className="muted small">{relativeTime(item.created_at)}</span>
+    </p>
+  );
   return (
     <article className={`card review-card status-${item.status}`}>
       <div className="review-main">
-        <p className="q-meta">
-          <span className="pill">{KIND_LABEL[item.kind]}</span>
-          <span>{item.topic ?? "General"}{item.week ? ` · Week ${item.week}` : ""}</span>
-          {item.edited && <span className="pill">edited</span>}
-          <span className="muted small">{relativeTime(item.created_at)}</span>
-        </p>
         {mode === "edit" ? (
           <div className="form">
+            {meta}
             <label>Question<textarea value={q} onChange={(e) => setQ(e.target.value)} rows={2} /></label>
             {item.kind === "mcq" && options.map((o, i) => (
               <label key={i}>Option {LETTERS[i]}
@@ -194,6 +198,7 @@ function ReviewCard({ item, onChange }: { item: PracticeItem; onChange: () => vo
         ) : (
           <>
             <h3 className="q-text">{item.question}</h3>
+            {meta}
             {item.kind === "mcq" && item.options && (
               <ol className="review-options" type="A">
                 {item.options.map((o, i) => <li key={i} className={LETTERS[i] === item.answer ? "right" : ""}>
@@ -240,7 +245,7 @@ function ReviewCard({ item, onChange }: { item: PracticeItem; onChange: () => vo
         <p className="fb-label">Generated from</p>
         <p className="src-file">{item.source.file}</p>
         <p className="src-where">{[item.source.location, item.source.week ? `Week ${item.source.week}` : null].filter(Boolean).join(" · ")}</p>
-        <p className="src-snippet">{item.source.snippet}</p>
+        <p className="src-snippet">{flowText(item.source.snippet)}</p>
       </aside>
     </article>
   );
