@@ -8,6 +8,15 @@ interface Props {
   text: string;
   onCite?: (n: number) => void;
   citable?: Set<number>;
+  /** The source currently open beside the text: its marks are drawn filled. */
+  active?: number | null;
+}
+
+/** Open the source, then keep the mark that was tapped in view: on a phone the source sheet takes the lower
+ * half of the screen, and the line it supports should stay visible above it. */
+function openSource(mark: HTMLElement, n: number, props: Props) {
+  props.onCite?.(n);
+  requestAnimationFrame(() => mark.scrollIntoView({ block: "nearest", behavior: "smooth" }));
 }
 
 const INLINE = /(\*\*[^*]+\*\*|`[^`]+`|\[S\d+\]|\*[^*\s][^*]*\*|_[^_\s][^_]*_)/g;
@@ -22,7 +31,7 @@ function inline(s: string, props: Props, keyBase: string): ReactNode[] {
       const n = Number(cite[1]);
       if (props.citable && !props.citable.has(n)) return null;
       return (
-        <button key={key} type="button" className="cite" onClick={() => props.onCite?.(n)}
+        <button key={key} type="button" className={props.active === n ? "cite on" : "cite"} onClick={(e) => openSource(e.currentTarget, n, props)}
                 aria-label={`Show source ${n}`}>
           S{n}
         </button>

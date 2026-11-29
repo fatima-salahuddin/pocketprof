@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useParams } from "react-router-dom";
+import { Icon } from "../components/icons";
 import { SourcesPanel, asSources } from "../components/Sources";
-import { CourseNav, Empty, ErrorNote, Spinner, TopBar, useLoad } from "../components/ui";
+import { CourseHead, Empty, ErrorNote, Spinner, TopBar, Workspace, useLoad } from "../components/ui";
 import { download, get, post } from "../lib/api";
 import { plural } from "../lib/format";
 import type { AttemptResult, Course, MasteryRow, PracticeCard, PracticeView } from "../lib/types";
@@ -52,33 +53,30 @@ export default function Practice() {
   }
 
   return (
-    <>
-      <TopBar />
+    <Workspace>
       <div className={`chat-shell no-threads ${source ? "with-sources" : ""}`}>
         <section className="conversation" aria-label="Practice">
-          <header className="conv-head">
-            <div>
-              <h1 className="conv-title">{course.code} · {course.title}</h1>
-              <p className="sub">Questions your teacher approved, from topics already taught. Ones you miss come back sooner.</p>
-            </div>
-            <div className="head-tools">
-              <CourseNav courseId={courseId} active="practice" />
-              {v && v.counts.released > 0 && <button className="btn small" onClick={paper}>Practice paper (PDF)</button>}
-            </div>
-          </header>
+          <CourseHead course={course} active="practice"
+                      sub="Questions your teacher approved, from topics already taught. Ones you miss come back sooner.">
+            {v && v.counts.released > 0 && (
+              <button className="btn small" onClick={paper} aria-label="Practice paper (PDF)">
+                <Icon name="download" size={16} /><span className="hide-sm">Practice paper (PDF)</span>
+              </button>
+            )}
+          </CourseHead>
 
           <div className="messages practice-body">
             <ErrorNote error={error ?? view.error} />
             {!v ? <Spinner /> : (
               <div className="practice-grid">
-                <div>
+                <div className="practice-main">
                   {v.counts.released === 0 ? (
                     <Empty title="No practice questions yet">
                       Your teacher hasn't approved any questions for this class. Notes and the assistant work meanwhile.
                     </Empty>
                   ) : card ? (
                     <>
-                      <p className="fine">
+                      <p className="q-count">
                         Question {index + 1} of {cards.length}
                         {useOptional ? " · extra practice" : v.counts.due > 0 ? ` · ${plural(v.counts.due, "question")} due` : ""}
                       </p>
@@ -128,7 +126,7 @@ export default function Practice() {
         </section>
         {source && <SourcesPanel sources={asSources([{ ...source, n: 1 }])} focus={1} onClose={() => setSource(null)} />}
       </div>
-    </>
+    </Workspace>
   );
 }
 
@@ -172,12 +170,12 @@ function QuestionCard({ card, onAnswered, onSource, onNext }: {
   const correctLetter = result?.correct_answer;
   return (
     <article className={`card question-card ${result ? (result.correct ? "is-right" : "is-wrong") : ""}`}>
+      <h2 className="q-text">{card.question}</h2>
       <p className="q-meta">
         <span className="pill">{card.kind === "mcq" ? "Multiple choice" : card.kind === "tf" ? "True or false" : "Short answer"}</span>
         <span>{card.topic}{card.week ? ` · Week ${card.week}` : ""}</span>
-        {card.reason === "due" && <span className="pill pill-new">Due</span>}
+        {card.reason === "due" && <span className="pill pill-due">Due</span>}
       </p>
-      <h2 className="q-text">{card.question}</h2>
 
       {card.kind === "mcq" && card.options && (
         <div className="options" role="radiogroup" aria-label="Options">
@@ -234,7 +232,9 @@ function QuestionCard({ card, onAnswered, onSource, onNext }: {
 
       {result && (
         <div className="feedback" role="status">
-          <p className={`fb-verdict ${result.correct ? "right" : "wrong"}`}>{result.correct ? "Correct" : "Not quite"}</p>
+          <p className={`fb-verdict ${result.correct ? "right" : "wrong"}`}>
+            <Icon name={result.correct ? "check" : "close"} size={16} />{result.correct ? "Correct" : "Not quite"}
+          </p>
           {!result.correct && card.kind !== "short" && (
             <p>The answer is <strong>{card.kind === "mcq" && result.options
               ? `${result.correct_answer}. ${result.options[LETTERS.indexOf(result.correct_answer)]}`
@@ -242,8 +242,13 @@ function QuestionCard({ card, onAnswered, onSource, onNext }: {
           )}
           {result.explanation && <p>{result.explanation}</p>}
           <p className="spacing">
-            You'll see this again in <strong>{plural(result.interval_days, "day")}</strong> (box {result.box} of {result.boxes}).
-            {" "}{result.mastery.topic}: {Math.round((result.mastery.estimate ?? 0) * 100)}% mastery.
+            <span className="boxes" aria-hidden="true">
+              {Array.from({ length: result.boxes }, (_, i) => <i key={i} className={i < result.box ? "on" : ""} />)}
+            </span>
+            <span>
+              You'll see this again in <strong>{plural(result.interval_days, "day")}</strong> (box {result.box} of {result.boxes}).
+              {" "}{result.mastery.topic}: {Math.round((result.mastery.estimate ?? 0) * 100)}% mastery.
+            </span>
           </p>
           <div className="row">
             <button className="cited-item" onClick={() => onSource(result.source)}>

@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
+import { Icon } from "../components/icons";
 import { Markdown } from "../components/Markdown";
 import { SourcesPanel } from "../components/Sources";
-import { CourseNav, ErrorNote, Spinner, TopBar, useLoad } from "../components/ui";
+import { CourseHead, ErrorNote, Spinner, TopBar, Workspace, useLoad } from "../components/ui";
 import { ApiError, del, download, get, streamChat } from "../lib/api";
 import { relativeTime } from "../lib/format";
 import type { ChatMessage, Citation, Course, Scope, Source, Thread } from "../lib/types";
@@ -151,12 +152,11 @@ export default function Chat() {
   const notReady = course.n_chunks === 0;
 
   return (
-    <>
-      <TopBar />
+    <Workspace>
       <div className={`chat-shell ${activeSources ? "with-sources" : ""}`}>
         <aside className={`threads ${showThreads ? "open" : ""}`} aria-label="Conversations">
           <Link to={`/courses/${courseId}`} className="btn primary block" onClick={() => setShowThreads(false)}>
-            New conversation
+            <Icon name="plus" size={16} />New conversation
           </Link>
           <p className="threads-label">Past conversations</p>
           <ul>
@@ -167,29 +167,24 @@ export default function Chat() {
                   <span className="t-time">{relativeTime(t.updated_at ?? t.created_at)}</span>
                 </Link>
                 <button className="icon-btn" aria-label={`Delete conversation: ${t.title}`}
-                        onClick={() => removeThread(t.id)}>×</button>
+                        onClick={() => removeThread(t.id)}><Icon name="close" size={16} /></button>
               </li>
             ))}
-            {threads.data?.length === 0 && <li className="muted">No conversations yet.</li>}
+            {threads.data?.length === 0 && <li className="threads-empty">No conversations yet.</li>}
           </ul>
         </aside>
+        {showThreads && <button className="scrim" aria-label="Close conversations" onClick={() => setShowThreads(false)} />}
 
         <section className="conversation" aria-label="Conversation">
-          <header className="conv-head">
-            <button className="btn ghost small threads-toggle" onClick={() => setShowThreads((s) => !s)}>
-              Conversations
-            </button>
-            <div>
-              <h1 className="conv-title">{course.code} · {course.title}</h1>
-              <p className="sub">Answers come only from this class's material on Google Classroom.</p>
-            </div>
-            <div className="head-tools">
-              <CourseNav courseId={courseId} active="ask" />
-              {threadId != null && messages.length > 0 && (
-                <button className="btn small" onClick={exportThread} disabled={busy}>Download PDF</button>
-              )}
-            </div>
-          </header>
+          <CourseHead course={course} active="ask"
+                      sub="Answers come only from this class's material on Google Classroom."
+                      drawer={{ label: "Conversations", onToggle: () => setShowThreads((s) => !s) }}>
+            {threadId != null && messages.length > 0 && (
+              <button className="btn small" onClick={exportThread} disabled={busy} aria-label="Download PDF">
+                <Icon name="download" size={16} /><span className="hide-sm">Download PDF</span>
+              </button>
+            )}
+          </CourseHead>
 
           <div className="messages" aria-live="polite">
             {messages.length === 0 && (
@@ -215,6 +210,7 @@ export default function Chat() {
                 <div key={i} className="msg user"><div className="bubble">{m.content}</div></div>
               ) : (
                 <AssistantMessage key={i} m={m}
+                  activeCite={activeSources && activeSources.sources === m.sources ? activeSources.focus : null}
                   onReveal={i === messages.length - 1 && !busy && m.mode === "scaffolded" && m.outcome === "answered"
                     ? () => send(REVEAL_TEXT, { reveal: true }) : undefined}
                   onCite={(n) => setActiveSources({ sources: m.sources ?? [], focus: n })}
@@ -253,26 +249,33 @@ export default function Chat() {
           <SourcesPanel sources={activeSources.sources} focus={activeSources.focus} onClose={() => setActiveSources(null)} />
         )}
       </div>
-    </>
+    </Workspace>
   );
 }
 
-function AssistantMessage({ m, onCite, onShowSources, onReveal }: { m: ChatMessage; onCite: (n: number) => void;
-                                                                     onShowSources: () => void; onReveal?: () => void }) {
+function AssistantMessage({ m, activeCite, onCite, onShowSources, onReveal }: {
+  m: ChatMessage; activeCite: number | null; onCite: (n: number) => void; onShowSources: () => void;
+  onReveal?: () => void;
+}) {
   const citable = useMemo(() => new Set((m.sources ?? []).map((s) => s.n)), [m.sources]);
   const cited = (m.sources ?? []).filter((s) => s.cited);
+  const stepByStep = m.mode === "scaffolded" && m.outcome === "answered";
   return (
     <article className={`msg bot outcome-${m.outcome ?? "pending"}`}>
-      {m.scope && (
-        <div className="scope-chip" title={(m.scope.notes ?? []).join(" ")}>
-          Searching only <strong>{m.scope.label}</strong>
-          {m.scope.notes?.length ? <span className="scope-note"> · {m.scope.notes[0]}</span> : null}
+      {(m.scope || stepByStep) && (
+        <div className="msg-tags">
+          {m.scope && (
+            <span className="scope-chip" title={(m.scope.notes ?? []).join(" ")}>
+              Searching only <strong>{m.scope.label}</strong>
+              {m.scope.notes?.length ? <span className="scope-note"> · {m.scope.notes[0]}</span> : null}
+            </span>
+          )}
+          {stepByStep && <span className="mode-label">Step by step</span>}
         </div>
       )}
       {m.pending && !m.content && <div className="typing" aria-label="PocketProf is answering"><i /><i /><i /></div>}
       {m.outcome === "refused" && <p className="refusal-label">Not in the class material</p>}
-      {m.mode === "scaffolded" && m.outcome === "answered" && <p className="mode-label">Step by step</p>}
-      {m.content && <Markdown text={m.content} onCite={onCite} citable={citable} />}
+      {m.content && <Markdown text={m.content} onCite={onCite} citable={citable} active={activeCite} />}
       {onReveal && (
         <button className="btn small reveal" onClick={onReveal}>Show me the full answer</button>
       )}
@@ -293,7 +296,7 @@ function AssistantMessage({ m, onCite, onShowSources, onReveal }: { m: ChatMessa
           <span className="cited-label">Sources</span>
           {cited.map((s) => (
             <button key={s.n} className="cited-item" onClick={() => onCite(s.n)}>
-              <span className="cite static">S{s.n}</span>
+              <span className={`cite static ${activeCite === s.n ? "on" : ""}`}>S{s.n}</span>
               {s.file}{s.location ? `, ${s.location}` : ""}
             </button>
           ))}

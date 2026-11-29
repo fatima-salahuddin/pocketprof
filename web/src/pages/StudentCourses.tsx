@@ -1,8 +1,9 @@
 import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
+import { Icon } from "../components/icons";
 import { Empty, ErrorNote, Page, Spinner, StatusPill, useLoad } from "../components/ui";
 import { get, post } from "../lib/api";
-import { relativeTime } from "../lib/format";
+import { courseName, relativeTime } from "../lib/format";
 import type { Course } from "../lib/types";
 
 export default function StudentCourses() {
@@ -58,9 +59,12 @@ export default function StudentCourses() {
               <span className="course-code">{c.code}</span>
               <StatusPill status={c.status} />
             </div>
-            <h3>{c.title}</h3>
+            <h3>{courseName(c)}</h3>
             <p className="sub">{c.teacher_name}{c.section ? ` · ${c.section}` : ""}</p>
-            <p className="meta">{c.n_materials} materials · updated {relativeTime(c.last_synced_at)}</p>
+            <p className="meta">
+              <span>{c.n_materials} materials · updated {relativeTime(c.last_synced_at)}</span>
+              <span className="go"><Icon name="arrow" size={16} /></span>
+            </p>
           </Link>
         ))}
       </div>

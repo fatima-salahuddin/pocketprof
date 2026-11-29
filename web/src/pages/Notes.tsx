@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
+import { Icon } from "../components/icons";
 import { Markdown } from "../components/Markdown";
 import { SourcesPanel, asSources } from "../components/Sources";
-import { CourseNav, ErrorNote, Spinner, TopBar, useLoad } from "../components/ui";
+import { CourseHead, ErrorNote, Spinner, TopBar, Workspace, useLoad } from "../components/ui";
 import { del, download, get, post } from "../lib/api";
 import { relativeTime } from "../lib/format";
 import type { Course, Note, NoteSummary, NotesOptions } from "../lib/types";
@@ -89,14 +90,14 @@ export default function Notes() {
   if (!course) return <><TopBar /><main className="page"><Spinner /></main></>;
   const sources = note ? asSources(note.sources) : [];
   const citable = new Set(sources.map((s) => s.n));
+  const sourcesOpen = focus !== undefined && note?.outcome === "generated";
 
   return (
-    <>
-      <TopBar />
-      <div className={`chat-shell ${focus !== undefined && note?.outcome === "generated" ? "with-sources" : ""}`}>
+    <Workspace>
+      <div className={`chat-shell ${sourcesOpen ? "with-sources" : ""}`}>
         <aside className={`threads ${showList ? "open" : ""}`} aria-label="Saved notes">
           <Link to={`/courses/${courseId}/notes`} className="btn primary block" onClick={() => setShowList(false)}>
-            New notes
+            <Icon name="plus" size={16} />New notes
           </Link>
           <p className="threads-label">Your notes</p>
           <ul>
@@ -106,26 +107,24 @@ export default function Notes() {
                   <span className="t-title">{n.title}</span>
                   <span className="t-time">{n.scope_label} · {relativeTime(n.created_at)}</span>
                 </Link>
-                <button className="icon-btn" aria-label={`Delete notes: ${n.title}`} onClick={() => remove(n.id)}>×</button>
+                <button className="icon-btn" aria-label={`Delete notes: ${n.title}`} onClick={() => remove(n.id)}>
+                  <Icon name="close" size={16} />
+                </button>
               </li>
             ))}
-            {saved.data?.length === 0 && <li className="muted">No notes yet.</li>}
+            {saved.data?.length === 0 && <li className="threads-empty">No notes yet.</li>}
           </ul>
         </aside>
+        {showList && <button className="scrim" aria-label="Close your notes" onClick={() => setShowList(false)} />}
 
         <section className="conversation" aria-label="Notes">
-          <header className="conv-head">
-            <button className="btn ghost small threads-toggle" onClick={() => setShowList((s) => !s)}>Your notes</button>
-            <div>
-              <h1 className="conv-title">{course.code} · {course.title}</h1>
-              <p className="sub">Study notes written only from this class's material, with a source for every point.</p>
-            </div>
-            <CourseNav courseId={courseId} active="notes" />
-          </header>
+          <CourseHead course={course} active="notes"
+                      sub="Study notes written only from this class's material, with a source for every point."
+                      drawer={{ label: "Your notes", onToggle: () => setShowList((s) => !s) }} />
 
           <div className="messages notes-body">
             {!note && (
-              <form className="card notes-picker" onSubmit={generate}>
+              <form className="notes-picker" onSubmit={generate}>
                 <h2>Make notes for...</h2>
                 <div className="seg" role="tablist" aria-label="What to make notes for">
                   {([["week", "A week"], ["topic", "A topic"], ["file", "A file"], ["own", "Your own topic"]] as [Pick, string][])
@@ -182,12 +181,14 @@ export default function Notes() {
               <article className={`notes-doc outcome-${note.outcome}`}>
                 <div className="notes-head">
                   <div>
-                    <p className="scope-chip">{note.scope_label}</p>
                     <h2 className="notes-title">{note.title}</h2>
-                    <p className="fine">AI-generated from your teacher's material · {relativeTime(note.created_at)}</p>
+                    <p className="notes-meta">
+                      <span className="scope-chip">{note.scope_label}</span>
+                      <span className="fine">AI-generated from your teacher's material · {relativeTime(note.created_at)}</span>
+                    </p>
                   </div>
                   <div className="actions">
-                    <button className="btn" onClick={pdf}>Download PDF</button>
+                    <button className="btn" onClick={pdf}><Icon name="download" size={16} />Download PDF</button>
                     <Link className="btn ghost" to={`/courses/${courseId}/notes`}>New notes</Link>
                   </div>
                 </div>
@@ -212,7 +213,7 @@ export default function Notes() {
                 {note.outcome === "generated" && note.sections.map((s, i) => (
                   <section key={i} className="note-section">
                     {s.heading && <h3>{s.heading}</h3>}
-                    <Markdown text={s.body} citable={citable} onCite={(n) => setFocus(n)} />
+                    <Markdown text={s.body} citable={citable} onCite={(n) => setFocus(n)} active={sourcesOpen ? focus : null} />
                   </section>
                 ))}
                 {note.truncated && (
@@ -224,7 +225,7 @@ export default function Notes() {
                     <span className="cited-label">Sources</span>
                     {sources.map((s) => (
                       <button key={s.n} className="cited-item" onClick={() => setFocus(s.n)}>
-                        <span className="cite static">S{s.n}</span>{s.file}{s.location ? `, ${s.location}` : ""}
+                        <span className={`cite static ${sourcesOpen && focus === s.n ? "on" : ""}`}>S{s.n}</span>{s.file}{s.location ? `, ${s.location}` : ""}
                       </button>
                     ))}
                   </footer>
@@ -234,10 +235,10 @@ export default function Notes() {
           </div>
         </section>
 
-        {focus !== undefined && note?.outcome === "generated" && (
+        {sourcesOpen && (
           <SourcesPanel sources={sources} focus={focus} onClose={() => setFocus(undefined)} />
         )}
       </div>
-    </>
+    </Workspace>
   );
 }

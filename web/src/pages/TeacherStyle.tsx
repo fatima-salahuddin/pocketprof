@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
+import { Icon } from "../components/icons";
 import { Empty, ErrorNote, Page, Spinner, useLoad } from "../components/ui";
 import { get, patch, post } from "../lib/api";
 import { relativeTime } from "../lib/format";
@@ -143,12 +144,12 @@ function Rules({ view, onSave }: { view: StyleView; onSave: (rules: Rule[]) => v
           <li key={r.id ?? `new-${i}`}>
             <input type="checkbox" checked={r.enabled} aria-label={`Use rule ${i + 1}`} onChange={(e) => set(i, { enabled: e.target.checked })} />
             <input value={r.text} maxLength={240} aria-label={`Rule ${i + 1}`} onChange={(e) => set(i, { text: e.target.value })} />
-            <button className="icon-btn" aria-label={`Remove rule ${i + 1}`} onClick={() => setRules((rs) => rs.filter((_, j) => j !== i))}>×</button>
+            <button className="icon-btn" aria-label={`Remove rule ${i + 1}`} onClick={() => setRules((rs) => rs.filter((_, j) => j !== i))}><Icon name="close" size={16} /></button>
           </li>
         ))}
       </ul>
       <div className="row">
-        <button className="btn ghost small" onClick={() => setRules((rs) => [...rs, { text: "", enabled: true }])} disabled={rules.length >= 12}>Add a rule</button>
+        <button className="btn ghost small" onClick={() => setRules((rs) => [...rs, { text: "", enabled: true }])} disabled={rules.length >= 12}><Icon name="plus" size={16} />Add a rule</button>
         <button className="btn primary small" onClick={() => onSave(rules.filter((r) => r.text.trim()))}>Save rules</button>
       </div>
       {Object.keys(m).length > 0 && (

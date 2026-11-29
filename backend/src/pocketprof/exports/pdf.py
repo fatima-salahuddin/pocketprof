@@ -19,22 +19,22 @@ FOOTER = "PocketProf · AI-generated only from this class's material · page {n}
 
 CSS = """
 * { font-family: sans-serif; }
-body { font-size: 10.5pt; line-height: 1.45; color: #1d2a26; }
-h1 { font-size: 18pt; margin: 0 0 4pt 0; color: #1f4d40; }
-h2 { font-size: 13pt; margin: 14pt 0 4pt 0; color: #1f4d40; }
+body { font-size: 10.5pt; line-height: 1.45; color: #15181e; }
+h1 { font-size: 18pt; margin: 0 0 4pt 0; color: #15181e; }
+h2 { font-size: 13pt; margin: 14pt 0 4pt 0; color: #15181e; }
 h3 { font-size: 11pt; margin: 10pt 0 3pt 0; }
 p { margin: 0 0 6pt 0; }
 ul, ol { margin: 0 0 6pt 0; }
 li { margin: 0 0 2pt 0; }
 code { font-family: monospace; font-size: 9.5pt; }
-pre { font-family: monospace; font-size: 9pt; background-color: #f5f2ea; padding: 4pt; }
-sup { font-size: 7.5pt; color: #2e6b59; }
-.sub { color: #4b5a55; font-size: 9.5pt; margin: 0 0 2pt 0; }
-.label { color: #8a5a12; font-size: 8.5pt; margin: 0 0 10pt 0; }
-.who { font-weight: bold; color: #1f4d40; margin: 10pt 0 2pt 0; }
-.notice { color: #8a5a12; font-style: italic; }
-.src { font-size: 9pt; color: #4b5a55; }
-.answer { color: #1f4d40; }
+pre { font-family: monospace; font-size: 9pt; background-color: #f5f7fa; padding: 4pt; }
+sup { font-size: 7.5pt; color: #0b7d47; }
+.sub { color: #39424e; font-size: 9.5pt; margin: 0 0 2pt 0; }
+.label { color: #5a6472; font-size: 8.5pt; margin: 0 0 10pt 0; }
+.who { font-weight: bold; color: #1b4ddb; margin: 10pt 0 2pt 0; }
+.notice { color: #39424e; font-style: italic; }
+.src { font-size: 9pt; color: #39424e; }
+.answer { color: #0b7d47; }
 """
 
 
@@ -164,7 +164,7 @@ def render(doc: Document) -> bytes:
     total = pdf.page_count
     for i, page in enumerate(pdf, start=1):
         page.insert_text((PAGE.x0 + 54, PAGE.y1 - 32), FOOTER.format(n=i, total=total), fontsize=7.5,
-                         color=(0.42, 0.47, 0.45))
+                         color=(0.35, 0.39, 0.45))
     pdf.set_metadata({"title": doc.title, "creator": "PocketProf", "producer": "PocketProf"})
     data = pdf.tobytes(garbage=3, deflate=True)
     pdf.close()

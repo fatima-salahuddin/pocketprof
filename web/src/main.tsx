@@ -14,6 +14,10 @@ import StudentCourses from "./pages/StudentCourses";
 import TeacherCourse from "./pages/TeacherCourse";
 import TeacherHome from "./pages/TeacherHome";
 import TeacherStyle from "./pages/TeacherStyle";
+// The two brand fonts ship with the app, so it looks the same with no internet connection.
+import "@fontsource-variable/bricolage-grotesque/opsz.css";
+import "@fontsource-variable/figtree/wght.css";
+import "@fontsource-variable/figtree/wght-italic.css";
 import "./styles.css";
 
 /** Screens are only navigation: every API call they make is authorised again on the server (SDS 7.2). */
