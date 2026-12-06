@@ -152,7 +152,15 @@ export async function streamChat(courseId: number, body: object, signal: AbortSi
 /** POSTs with the bearer token and saves the response as a file. A plain link cannot carry the token,
  * which stays private to this module. */
 export async function download(path: string, body: unknown, fallbackName: string): Promise<void> {
-  const res = await raw(path, { method: "POST", body: JSON.stringify(body) });
+  return save(await raw(path, { method: "POST", body: JSON.stringify(body) }), fallbackName);
+}
+
+/** The same, for files served by GET (CQI report PDF, upload templates). */
+export async function downloadGet(path: string, fallbackName: string): Promise<void> {
+  return save(await raw(path), fallbackName);
+}
+
+async function save(res: Response, fallbackName: string): Promise<void> {
   if (!res.ok) throw new ApiError(await toProblem(res));
   const blob = await res.blob();
   const name = /filename="([^"]+)"/.exec(res.headers.get("Content-Disposition") ?? "")?.[1] ?? fallbackName;

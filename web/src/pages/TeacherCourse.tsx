@@ -6,8 +6,9 @@ import { del, get, patch, post, put } from "../lib/api";
 import { courseName, plural, relativeTime, shortDate } from "../lib/format";
 import type { Course, ItemStatus, Material, Run } from "../lib/types";
 import PracticeTab from "./TeacherPractice";
+import TeacherCQI from "./TeacherCQI";
 
-type Tab = "material" | "practice" | "runs" | "questions" | "calendar" | "settings";
+type Tab = "material" | "practice" | "runs" | "questions" | "cqi" | "calendar" | "settings";
 
 export default function TeacherCourse() {
   const id = Number(useParams().courseId);
@@ -68,7 +69,7 @@ export default function TeacherCourse() {
 
       <nav className="tabs" role="tablist">
         {([["material", "What PocketProf read"],
-           ["practice", `Practice${practiceCounts?.draft ? ` (${practiceCounts.draft} to review)` : ""}`], ["runs", "Sync reports"], ["questions", "Student questions"],
+           ["practice", `Practice${practiceCounts?.draft ? ` (${practiceCounts.draft} to review)` : ""}`], ["runs", "Sync reports"], ["questions", "Student questions"], ["cqi", "CQI report"],
            ["calendar", "Calendar"], ["settings", "Settings"]] as [Tab, string][]).map(([t, label]) => (
           <button key={t} role="tab" aria-selected={tab === t} className={tab === t ? "on" : ""} onClick={() => setTab(t)}>
             {label}
@@ -80,6 +81,7 @@ export default function TeacherCourse() {
       {tab === "practice" && <PracticeTab courseId={c.id} onCounts={setPracticeCounts} />}
       {tab === "runs" && <RunsTab courseId={c.id} />}
       {tab === "questions" && <QuestionsTab courseId={c.id} />}
+      {tab === "cqi" && <TeacherCQI courseId={c.id} courseCode={c.code} />}
       {tab === "calendar" && <CalendarTab courseId={c.id} />}
       {tab === "settings" && <SettingsTab course={c} onSaved={course.reload} />}
     </Page>

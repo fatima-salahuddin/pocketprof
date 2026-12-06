@@ -171,12 +171,15 @@ export function useLoad<T>(load: () => Promise<T>, deps: unknown[] = []) {
 }
 
 /** The tabs of one class: ask (chat), notes (M3) and practice (M4). Staff manage practice on the course page. */
-export function CourseNav({ courseId, active }: { courseId: number; active: "ask" | "notes" | "practice" }) {
+export type CourseTab = "ask" | "notes" | "practice" | "mix";
+
+export function CourseNav({ courseId, active }: { courseId: number; active: CourseTab }) {
   const { user } = useAuth();
   const staff = user?.role === "teacher" || user?.role === "admin";
   const items: [string, string, string][] = [
     ["ask", "Ask", `/courses/${courseId}`],
     ["notes", "Notes", `/courses/${courseId}/notes`],
+    ["mix", "Content mix", `/courses/${courseId}/mix`],
     staff ? ["practice", "Manage class", `/teacher/courses/${courseId}`] : ["practice", "Practice", `/courses/${courseId}/practice`],
   ];
   return (
@@ -192,7 +195,7 @@ export function CourseNav({ courseId, active }: { courseId: number; active: "ask
 
 /** The header of a class workspace: the class code at display scale, what this screen does, and the class tabs. */
 export function CourseHead({ course, sub, active, drawer, children }: {
-  course: Course; sub: string; active: "ask" | "notes" | "practice";
+  course: Course; sub: string; active: CourseTab;
   drawer?: { label: string; onToggle: () => void }; children?: ReactNode;
 }) {
   return (

@@ -135,5 +135,72 @@ def paper_document(db: Session, course: Course, principal, *, topic: str | None 
                     body_html=body, sources=book.sources, filename=f"{slug(course.code, topic or '', 'practice-paper')}.pdf")
 
 
+def cqi_document(db: Session, assessment, report) -> Document:
+    """A CQI report (FR-13): computed figures first, then the guarded narrative, then the teacher's
+    corrective action. Every number in the tables comes from report.figures."""
+    course = db.get(Course, assessment.course_id)
+    f = report.figures
+    e = html.escape
+
+    def table(head: list[str], rows: list[list]) -> str:
+        th = "".join(f"<th>{e(h)}</th>" for h in head)
+        tr = "".join("<tr>" + "".join(f"<td>{e(str(c))}</td>" for c in r) + "</tr>" for r in rows)
+        return f"<table><tr>{th}</tr>{tr}</table>"
+
+    held = assessment.held_on.strftime("%d %b %Y").lstrip("0") if assessment.held_on else "date not given"
+    t = f["thresholds"]
+    body = [f"<p class='sub'>{e(assessment.title)}, {held}. {f['students']} students, {f['questions']} questions, "
+            f"{f['max_total']:g} marks in total.</p>",
+            "<h2>1. Overall performance</h2>",
+            f"<p>Mean score {f['mean_total']:g} of {f['max_total']:g} ({f['mean_pct']}%), median {f['median_pct']}%, "
+            f"lowest {f['min_pct']}%, highest {f['max_pct']}%.</p>",
+            table(["Score band", "Students"], [[d["band"] + "%", d["students"]] for d in f["distribution"]]),
+            "<h2>2. CLO attainment</h2>",
+            f"<p>A student attains a CLO with at least {t['student_pct']}% of its marks; the cohort target is "
+            f"{t['cohort_target_pct']}% of students. {f['clos_met']} of {f['clos_total']} CLOs met the target.</p>",
+            table(["CLO", "Description", "Questions", "Mean score", "Students attaining", "Target", "Result"],
+                  [[c["clo"], c["description"], ", ".join(f"Q{q}" for q in c["questions"]), f"{c['mean_pct']}%",
+                    f"{c['attained_pct']}% ({c['students_attained']})", f"{c['target_pct']}%",
+                    "Met" if c["met"] else "Not met"] for c in f["clos"]]),
+            "<h2>3. Topics</h2>",
+            table(["Topic", "Questions", "Mean score", "Students at or above threshold"],
+                  [[x["topic"], ", ".join(f"Q{q}" for q in x["questions"]), f"{x['mean_pct']}%",
+                    f"{x['attained_pct']}%"] for x in f["topics"]]),
+            "<h2>4. Question analysis</h2>",
+            f"<p class='sub'>Difficulty is the mean share of marks obtained (lower is harder). Discrimination compares "
+            f"the top and bottom 27% of students ({f['group_size_27']} each); below 0.2 is poor.</p>",
+            table(["Q", "Topic", "CLO", "Max", "Mean", "Difficulty", "Discrimination"],
+                  [[q["question"], q["topic"], q["clo"], f"{q['max_marks']:g}", f"{q['mean_marks']:g}",
+                    f"{q['difficulty']:.2f} ({q['difficulty_label']})", f"{q['discrimination']:.2f} ({q['discrimination_label']})"]
+                   for q in f["per_question"]])]
+    sig = f.get("cohort_signal") or {}
+    if sig.get("asked") or sig.get("practised"):
+        body.append("<h2>5. Formative evidence during the course</h2>")
+        body.append(f"<p class='sub'>From PocketProf usage, anonymous; topics with fewer than {sig['min_cohort']} "
+                    f"students are left out.</p>")
+        if sig.get("asked"):
+            body.append(table(["Topic asked about", "Questions", "Students", "Not in material"],
+                              [[x["topic"], x["questions"], x["students"], f"{x['not_in_material_pct']}%"] for x in sig["asked"]]))
+        if sig.get("practised"):
+            body.append(table(["Topic practised", "Attempts", "Students", "Accuracy"],
+                              [[x["topic"], x["attempts"], x["students"], f"{x['accuracy_pct']}%"] for x in sig["practised"]]))
+    body.append("<h2>Narrative</h2>")
+    if report.narrative:
+        body.append("".join(f"<p>{e(par)}</p>" for par in report.narrative.split("\n") if par.strip()))
+        body.append("<p class='label'>Written by a language model from the figures above; every number in it was "
+                    "checked against them.</p>")
+    else:
+        body.append(f"<p class='notice'>{e(report.guard_detail or 'No narrative.')}</p>")
+    body.append("<h2>Corrective action</h2>")
+    body.append("".join(f"<p>{e(par)}</p>" for par in (report.corrective_action or "").split("\n") if par.strip())
+                or "<p class='notice'>Not written yet. The course teacher writes this section.</p>")
+    return Document(title=f"{course.code} CQI report", subtitle=f"{course.title} · {assessment.title}",
+                    body_html="".join(body), sources=[],
+                    filename=f"{slug(course.code, assessment.title, 'CQI-report')}.pdf",
+                    label=("Every figure was computed by PocketProf from the uploaded results. Only the narrative is "
+                           "written by a language model, and its numbers were checked against the figures. The "
+                           "corrective action is the teacher's own."))
+
+
 Builder = Callable[..., Document]
 KINDS: dict[str, Builder] = {"thread": thread_document, "notes": notes_document, "paper": paper_document}
