@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useParams } from "react-router-dom";
 import { Icon } from "../components/icons";
+import { Roo } from "../components/Roo";
 import { SourcesPanel, asSources } from "../components/Sources";
 import { CourseHead, Empty, ErrorNote, Spinner, TopBar, Workspace, useLoad } from "../components/ui";
 import { download, get, post } from "../lib/api";
@@ -71,7 +72,7 @@ export default function Practice() {
               <div className="practice-grid">
                 <div className="practice-main">
                   {v.counts.released === 0 ? (
-                    <Empty title="No practice questions yet">
+                    <Empty roo="empty" title="No practice questions yet">
                       Your teacher hasn't approved any questions for this class. Notes and the assistant work meanwhile.
                     </Empty>
                   ) : card ? (
@@ -85,6 +86,7 @@ export default function Practice() {
                     </>
                   ) : (
                     <div className="card done-card">
+                      {useOptional || cards.length ? <Roo pose="done" size={96} className="done-roo" /> : null}
                       <h2>{useOptional || cards.length ? "Session done" : "Nothing is due right now"}</h2>
                       <p className="sub">
                         {cards.length ? "Questions you got right come back in a few days; the ones you missed, tomorrow."

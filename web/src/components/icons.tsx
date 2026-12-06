@@ -33,12 +33,24 @@ export function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
   );
 }
 
-/** The PocketProf mark: a ruled P whose bowl is a filled source box, the green that means "from your class". */
+/** The PocketProf mark (logo B, "The Pocket"): a pocket with a green source card tucked in it. The name and the
+ *  promise in one shape: every answer comes from a card in your class's pocket. Below 32px the stitches and the
+ *  card's lines are dropped so it still reads. */
 export function Mark({ size = 28 }: { size?: number }) {
+  const detail = size >= 24;
   return (
     <svg className="mark" width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-      <path className="mark-p" fillRule="evenodd" d="M7 5h18v16H12v6H7V5Zm5 5v6h8v-6h-8Z" />
-      <rect className="mark-box" x="12" y="10" width="8" height="6" />
+      <g className="mark-card">
+        <rect className="mark-box" x="10.5" y="3.5" width="12" height="13" rx="1.2" transform="rotate(-9 16.5 10)" />
+        {detail && (
+          <g className="mark-card-lines" transform="rotate(-9 16.5 10)">
+            <rect x="12.8" y="6.2" width="7" height="1.7" />
+            <rect x="12.8" y="9.2" width="5" height="1.7" />
+          </g>
+        )}
+      </g>
+      <path className="mark-p" d="M5 12.5h22v9.6L16 28.5 5 22.1Z" />
+      {detail && <path className="mark-stitch" d="M7.5 15.6h17" />}
     </svg>
   );
 }

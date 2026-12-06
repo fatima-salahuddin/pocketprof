@@ -47,6 +47,16 @@
   --r-2: 4px;
   --topbar-h: 56px;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Roo, drawn in the product's own inks */
+  --roo-body: #1b4ddb;
+  --roo-deep: #153fb8;
+  --roo-belly: #d6e0ff;
+  --roo-ink: #15181e;
+  --roo-card: #6fe3a6;
+  --roo-card-edge: #0b7d47;
+  --roo-mute: #7f8a99;
 }
 
 /* The same board after hours. Applied by the system scheme unless the reader chose light, or by choice. */
@@ -82,6 +92,11 @@
     --scrim: rgba(0, 0, 0, 0.6);
     --focus: #8aabff;
     --lift: 0 18px 40px -14px rgba(0, 0, 0, 0.7), 0 2px 6px rgba(0, 0, 0, 0.4);
+    --roo-body: #3d68ec;
+    --roo-deep: #2a52cf;
+    --roo-belly: #c5d1ff;
+    --roo-ink: #0b1020;
+    --roo-mute: #6b7686;
   }
 }
 :root[data-theme="dark"] {
@@ -115,6 +130,11 @@
   --scrim: rgba(0, 0, 0, 0.6);
   --focus: #8aabff;
   --lift: 0 18px 40px -14px rgba(0, 0, 0, 0.7), 0 2px 6px rgba(0, 0, 0, 0.4);
+  --roo-body: #3d68ec;
+  --roo-deep: #2a52cf;
+  --roo-belly: #c5d1ff;
+  --roo-ink: #0b1020;
+  --roo-mute: #6b7686;
 }
 
 /* ----- base ----- */
@@ -156,8 +176,15 @@ button { cursor: pointer; }
 .topbar { --focus: #ffffff; position: sticky; top: 0; z-index: 40; flex: none; display: flex; align-items: center; gap: 20px;
   height: var(--topbar-h); padding: 0 24px; background: var(--shell); color: var(--on-shell); }
 .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--on-shell); text-decoration: none; flex: none; }
+.mark { overflow: visible; }
 .mark-p { fill: currentColor; }
 .mark-box { fill: var(--mark-box); }
+.mark-card-lines { fill: var(--roo-card-edge); }
+.mark-stitch { fill: none; stroke: var(--shell); stroke-width: 1.2; stroke-dasharray: 1.8 1.3; }
+/* The card slides a little further out of the pocket when the brand is hovered, and on first paint. */
+.mark-card { transition: transform 0.35s var(--ease-spring); animation: card-in 0.7s var(--ease-spring) 0.15s both; }
+.brand:hover .mark-card, .brand:focus-visible .mark-card { transform: translateY(-3px) rotate(-4deg); }
+@keyframes card-in { from { transform: translateY(9px); } to { transform: none; } }
 .brand-name { font: 800 1.25rem/1 var(--display); letter-spacing: -0.02em; }
 .topnav { display: flex; align-items: stretch; gap: 4px; flex: 1; min-width: 0; height: 100%; overflow-x: auto; scrollbar-width: none; }
 .topnav a { display: inline-flex; align-items: center; padding: 0 12px; color: var(--on-shell-2); font-weight: 600;
@@ -640,6 +667,127 @@ label.check { flex-direction: row !important; align-items: center; gap: 8px; fon
   .cite { min-width: 32px; height: 28px; }
 }
 
+/* ----- Roo ----- */
+.roo { display: block; flex: none; overflow: visible; }
+/* Only the animated groups use their own box for transform origins; shapes with an SVG rotate keep the default. */
+.roo-figure, .roo-bob, .roo-eyes, .roo-ear, .roo-tail, .roo-arm, .roo-head, .roo-card-peek, .roo-card-up, .roo-dots circle,
+.roo-eyes-happy { transform-box: fill-box; }
+.roo-figure { transform-origin: 50% 100%; animation: roo-in 0.6s var(--ease-spring) both; }
+@keyframes roo-in { from { opacity: 0; transform: translateY(14px) scale(0.92); } to { opacity: 1; transform: none; } }
+.roo-bob { transform-origin: 50% 100%; animation: roo-breathe 3.6s ease-in-out 0.6s infinite; }
+@keyframes roo-breathe { 0%, 100% { transform: none; } 50% { transform: scaleY(1.018) translateY(-0.6px); } }
+.roo-eyes { transform-origin: 50% 50%; animation: roo-blink 4.8s 1.2s infinite; }
+@keyframes roo-blink { 0%, 94%, 100% { transform: none; } 96.5% { transform: scaleY(0.1); } }
+.roo-ear { transform-origin: 50% 100%; }
+.roo-ear-l { animation: roo-ear 5.5s ease-in-out 2s infinite; }
+.roo-ear-r { animation: roo-ear 5.5s ease-in-out 2.3s infinite; }
+@keyframes roo-ear { 0%, 88%, 100% { transform: none; } 92% { transform: rotate(-9deg); } 96% { transform: rotate(5deg); } }
+.roo-tail { transform-origin: 100% 0%; animation: roo-tail 3.6s ease-in-out infinite; }
+@keyframes roo-tail { 0%, 100% { transform: none; } 50% { transform: rotate(5deg); } }
+
+/* hello: a wave */
+.roo-arm-wave { transform-origin: 0% 100%; animation: roo-wave 1.6s ease-in-out 0.5s 3; }
+@keyframes roo-wave { 0%, 100% { transform: none; } 25% { transform: rotate(-16deg); } 50% { transform: rotate(6deg); } 75% { transform: rotate(-12deg); } }
+.roo-wave-marks { opacity: 0; animation: roo-marks 1.6s ease-in-out 0.5s 3; }
+@keyframes roo-marks { 0%, 100% { opacity: 0; } 30%, 70% { opacity: 1; } }
+
+/* looking: head tilts, the card bobs in the pouch, thought dots rise in turn */
+.roo-head-tilt { transform-origin: 50% 100%; animation: roo-tilt 2.4s ease-in-out infinite; }
+@keyframes roo-tilt { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(5deg); } }
+.roo-looking .roo-card-peek { animation: roo-rummage 1.2s ease-in-out infinite; }
+@keyframes roo-rummage { 0%, 100% { transform: none; } 50% { transform: translateY(-3px); } }
+.roo-dots circle { animation: roo-dot 1.4s ease-in-out infinite; }
+.roo-dots circle:nth-child(2) { animation-delay: 0.2s; }
+.roo-dots circle:nth-child(3) { animation-delay: 0.4s; }
+@keyframes roo-dot { 0%, 100% { opacity: 0.2; transform: none; } 40% { opacity: 1; transform: translateY(-3px); } }
+
+/* found: the card comes up out of the pouch and floats */
+.roo-card-up { transform-origin: 0% 100%; animation: roo-pull 0.8s var(--ease-spring) 0.35s both, roo-float 3s ease-in-out 1.2s infinite; }
+@keyframes roo-pull { from { opacity: 0; transform: translate(-22px, 40px) scale(0.4); } to { opacity: 1; transform: none; } }
+@keyframes roo-float { 0%, 100% { transform: none; } 50% { transform: translateY(-3px) rotate(-4deg); } }
+
+/* empty pouch: calm, a slow look side to side */
+.roo-empty .roo-head { transform-origin: 50% 100%; animation: roo-shake 3.2s ease-in-out 0.6s infinite; }
+@keyframes roo-shake { 0%, 60%, 100% { transform: none; } 70% { transform: rotate(-5deg); } 85% { transform: rotate(5deg); } }
+.roo-card-ghost { animation: roo-ghost 2.4s ease-in-out infinite; }
+@keyframes roo-ghost { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+
+/* done: a happy hop, arms up */
+.roo-done .roo-figure { animation: roo-in 0.6s var(--ease-spring) both, roo-hop 0.9s var(--ease-out) 0.5s 3; }
+@keyframes roo-hop { 0%, 100% { transform: none; } 15% { transform: scale(1.04, 0.94); } 45% { transform: translateY(-12px) scale(0.97, 1.04); } 75% { transform: scale(1.03, 0.97); } }
+.roo-arm-l { transform-origin: 100% 100%; animation: roo-cheer-l 0.9s ease-in-out 0.5s 3; }
+.roo-arm-r { transform-origin: 0% 100%; animation: roo-cheer-r 0.9s ease-in-out 0.5s 3; }
+@keyframes roo-cheer-l { 50% { transform: rotate(14deg); } }
+@keyframes roo-cheer-r { 50% { transform: rotate(-14deg); } }
+.roo-ground { animation: roo-ground 0.9s ease-in-out 0.5s 3; }
+@keyframes roo-ground { 0%, 100% { opacity: 1; } 45% { opacity: 0.2; } }
+
+/* Roo with a line beside it */
+.roo-says { display: flex; align-items: center; gap: 16px; text-align: left; }
+.roo-says.stack { flex-direction: column; text-align: center; gap: 10px; }
+.roo-line { min-width: 0; animation: rise-in 0.5s var(--ease-out) 0.25s both; }
+.roo-title { font: 700 1.125rem/1.25 var(--display); color: var(--ink); }
+.roo-body { margin-top: 4px; color: var(--ink-2); }
+.roo-bubble { position: relative; padding: 10px 14px; border: 2px solid var(--ink); border-radius: var(--r-2); background: var(--board); }
+.roo-bubble::before { content: ""; position: absolute; left: -9px; top: 50%; width: 14px; height: 14px; margin-top: -7px;
+  background: var(--board); border: 2px solid var(--ink); border-width: 0 0 2px 2px; transform: rotate(45deg); }
+.empty .roo-says { justify-content: center; }
+.empty.with-roo { padding: 28px 20px; }
+.refusal-roo { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.refusal-roo .refusal-label { margin-bottom: 0; }
+.auth-roo { display: flex; align-items: center; gap: 14px; margin: -6px 0 18px; }
+.auth-roo .roo-line { flex: 1; }
+.loading.roo-loading { flex-direction: column; justify-content: center; padding: 32px 0; color: var(--ink-2); font-weight: 600; }
+
+/* ----- motion across the app: things arrive, they don't pop ----- */
+@keyframes rise-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.page, .conversation { animation: fade-in 0.35s var(--ease-out) both; }
+.page-head, .welcome, .notes-doc, .notes-picker, .question-card, .done-card { animation: rise-in 0.45s var(--ease-out) both; }
+.msg { animation: rise-in 0.35s var(--ease-out) both; }
+.msg.user { transform-origin: 100% 100%; }
+.auth-card { animation: rise-in 0.55s var(--ease-out) 0.1s both; }
+.auth-intro h1 { animation: rise-in 0.6s var(--ease-out) both; }
+.auth-intro .lede { animation: rise-in 0.6s var(--ease-out) 0.08s both; }
+.auth-demo { animation: rise-in 0.6s var(--ease-out) 0.16s both; }
+.auth-demo .demo-src { animation: rule-pop 0.5s var(--ease-spring) 0.9s both; }
+@keyframes rule-pop { from { opacity: 0; transform: translateY(6px) scale(0.97); } to { opacity: 1; transform: none; } }
+.auth-points li { animation: rise-in 0.5s var(--ease-out) both; }
+.auth-points li:nth-child(1) { animation-delay: 0.3s; }
+.auth-points li:nth-child(2) { animation-delay: 0.4s; }
+.auth-points li:nth-child(3) { animation-delay: 0.5s; }
+.course-grid > * { animation: rise-in 0.45s var(--ease-out) both; }
+.course-grid > :nth-child(2) { animation-delay: 0.05s; }
+.course-grid > :nth-child(3) { animation-delay: 0.1s; }
+.course-grid > :nth-child(4) { animation-delay: 0.15s; }
+.course-grid > :nth-child(5) { animation-delay: 0.2s; }
+.course-grid > :nth-child(n+6) { animation-delay: 0.25s; }
+.course-card { transition: border-color 0.12s, box-shadow 0.2s, transform 0.2s var(--ease-out); }
+.course-card:hover { transform: translateY(-2px); }
+.course-card .go { transition: transform 0.2s var(--ease-out); }
+.course-card:hover .go { transform: translateX(3px); }
+.suggestions .chip { animation: rise-in 0.4s var(--ease-out) both; transition: border-color 0.12s, transform 0.15s var(--ease-out); }
+.suggestions .chip:nth-child(2) { animation-delay: 0.06s; }
+.suggestions .chip:nth-child(3) { animation-delay: 0.12s; }
+.suggestions .chip:nth-child(4) { animation-delay: 0.18s; }
+.chip:hover { transform: translateY(-1px); }
+.btn:active:not(:disabled), .chip:active, .demo-btn:active { transform: scale(0.97); }
+.btn { transition: background-color 0.12s, border-color 0.12s, color 0.12s, transform 0.1s; }
+/* A source box draws itself when it first appears, and fills smoothly when opened. */
+.cite { transition: background-color 0.15s, color 0.15s; }
+.cited-item { animation: rise-in 0.35s var(--ease-out) both; }
+.cited-item:nth-child(3) { animation-delay: 0.06s; }
+.cited-item:nth-child(4) { animation-delay: 0.12s; }
+.cited-item:nth-child(n+5) { animation-delay: 0.18s; }
+.refusal-label { animation: rule-pop 0.4s var(--ease-spring) both; }
+.fb-verdict { animation: rule-pop 0.4s var(--ease-spring) both; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Roo placements */
+.welcome-roo { margin: 0 auto 12px; }
+.note.roo-note { align-items: center; justify-content: flex-start; flex-wrap: nowrap; }
+.note.roo-note p { flex: 1; }
+.done-roo { margin-bottom: -4px; }

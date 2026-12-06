@@ -50,7 +50,7 @@ export default function StudentCourses() {
       <ErrorNote error={error} />
       {!courses && !error && <Spinner />}
       {courses && courses.length === 0 && (
-        <Empty title="You haven't joined a class yet">Enter a class code above to get started.</Empty>
+        <Empty roo="hello" title="You haven't joined a class yet">Enter a class code above to get started.</Empty>
       )}
       <div className="course-grid">
         {courses?.map((c) => (

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { Icon } from "../components/icons";
+import { Roo } from "../components/Roo";
 import { Markdown } from "../components/Markdown";
 import { SourcesPanel } from "../components/Sources";
 import { CourseHead, ErrorNote, Spinner, TopBar, Workspace, useLoad } from "../components/ui";
@@ -189,13 +190,15 @@ export default function Chat() {
           <div className="messages" aria-live="polite">
             {messages.length === 0 && (
               <div className="welcome">
+                <Roo pose="found" size={92} className="welcome-roo" />
                 <h2>What would you like to understand?</h2>
                 <p>
                   Ask about a concept, an assignment, or a week ("what did we cover last week?"). Every answer
                   cites the slide, page or post it came from.
                 </p>
                 {notReady ? (
-                  <p className="note">This class's material is still being read. Try again in a minute.</p>
+                  <div className="note roo-note"><Roo pose="looking" size={48} />
+                    <p>This class's material is still being read. Try again in a minute.</p></div>
                 ) : (
                   <div className="suggestions">
                     {SUGGESTIONS.map((s) => (
@@ -274,7 +277,12 @@ function AssistantMessage({ m, activeCite, onCite, onShowSources, onReveal }: {
         </div>
       )}
       {m.pending && !m.content && <div className="typing" aria-label="PocketProf is answering"><i /><i /><i /></div>}
-      {m.outcome === "refused" && <p className="refusal-label">Not in the class material</p>}
+      {m.outcome === "refused" && (
+        <div className="refusal-roo">
+          <Roo pose="empty" size={52} />
+          <p className="refusal-label">Not in the class material</p>
+        </div>
+      )}
       {m.content && <Markdown text={m.content} onCite={onCite} citable={citable} active={activeCite} />}
       {onReveal && (
         <button className="btn small reveal" onClick={onReveal}>Show me the full answer</button>

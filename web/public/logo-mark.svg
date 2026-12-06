@@ -1,1 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="PocketProf"><path fill="#1b4ddb" fill-rule="evenodd" d="M7 5h18v16H12v6H7V5Zm5 5v6h8v-6h-8Z"/><rect x="12" y="10" width="8" height="6" fill="#0b7d47"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="PocketProf">
+  <!-- Logo B, "The Pocket": a pocket with a green source card tucked in it, on the marker-blue tile. -->
+  <rect width="64" height="64" rx="14" fill="#1b4ddb"/>
+  <g transform="scale(2)">
+      <g transform="rotate(-9 16.5 10)">
+        <rect x="10.5" y="3.5" width="12" height="13" rx="1.2" fill="#6fe3a6"/>
+        <rect x="12.8" y="6.2" width="7" height="1.7" fill="#0b7d47"/>
+        <rect x="12.8" y="9.2" width="5" height="1.7" fill="#0b7d47"/>
+      </g>
+      <path fill="#fff" d="M5 12.5h22v9.6L16 28.5 5 22.1Z"/>
+      <path d="M7.5 15.6h17" stroke="#1b4ddb" stroke-width="1.2" stroke-dasharray="1.8 1.3"/>
+  </g>
+</svg>

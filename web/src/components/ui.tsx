@@ -5,6 +5,7 @@ import { useAuth } from "../lib/auth";
 import { courseName } from "../lib/format";
 import type { Course } from "../lib/types";
 import { Icon, Mark } from "./icons";
+import { Roo, RooSays, type RooPose } from "./Roo";
 
 export function Brand() {
   return (
@@ -123,7 +124,15 @@ export function ErrorNote({ error }: { error: unknown }) {
   );
 }
 
-export function Empty({ title, children }: { title: string; children?: ReactNode }) {
+/** An empty state. Students' empty states may carry Roo (brand guide: "no conversations, no notes, no practice yet"). */
+export function Empty({ title, children, roo }: { title: string; children?: ReactNode; roo?: RooPose }) {
+  if (roo) {
+    return (
+      <div className="empty with-roo">
+        <RooSays pose={roo} size={88} className="stack" title={title}>{children}</RooSays>
+      </div>
+    );
+  }
   return (
     <div className="empty">
       <p className="empty-title">{title}</p>
@@ -132,7 +141,16 @@ export function Empty({ title, children }: { title: string; children?: ReactNode
   );
 }
 
-export function Spinner({ label = "Loading" }: { label?: string }) {
+/** Loading. With `roo`, Roo looks through the pouch instead of the spinner: for reading a class or writing notes. */
+export function Spinner({ label = "Loading", roo }: { label?: string; roo?: boolean }) {
+  if (roo) {
+    return (
+      <div className="loading roo-loading" role="status">
+        <Roo pose="looking" size={84} />
+        <span>{label}...</span>
+      </div>
+    );
+  }
   return <div className="loading" role="status"><i className="spin" aria-hidden="true" /> {label}...</div>;
 }
 

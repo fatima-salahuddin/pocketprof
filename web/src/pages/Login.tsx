@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
+import { Roo } from "../components/Roo";
 import { Brand, ErrorNote } from "../components/ui";
 import { get, login, signup } from "../lib/api";
 import { homeFor, useAuth } from "../lib/auth";
@@ -92,6 +93,12 @@ export default function Login() {
 
       <section className="auth-side">
         <div className="auth-card card">
+          <div className="auth-roo">
+            <Roo pose="hello" size={76} />
+            <p className="roo-line roo-bubble">
+              <strong>Hi, I'm Roo.</strong> I only use what your teacher posted.
+            </p>
+          </div>
           <h2>{mode === "signin" ? "Sign in" : "Create a student account"}</h2>
           <form onSubmit={submit} className="form">
             {mode === "signup" && (

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { Icon } from "../components/icons";
+import { Roo } from "../components/Roo";
 import { Markdown } from "../components/Markdown";
 import { SourcesPanel, asSources } from "../components/Sources";
 import { CourseHead, ErrorNote, Spinner, TopBar, Workspace, useLoad } from "../components/ui";
@@ -168,7 +169,7 @@ export default function Notes() {
                 )}
                 <ErrorNote error={error} />
                 <div className="row-end">
-                  {busy ? <Spinner label={busy.replace(/\.\.\.$/, "")} /> : (
+                  {busy ? <Spinner roo label={busy.replace(/\.\.\.$/, "")} /> : (
                     <button className="btn primary" disabled={!selection}>Generate notes{label ? ` for ${label}` : ""}</button>
                   )}
                 </div>
@@ -195,7 +196,10 @@ export default function Notes() {
                 <ErrorNote error={error} />
                 {note.outcome === "refused" && (
                   <div className="msg bot outcome-refused">
-                    <p className="refusal-label">Not in the class material</p>
+                    <div className="refusal-roo">
+                      <Roo pose="empty" size={52} />
+                      <p className="refusal-label">Not in the class material</p>
+                    </div>
                     <p>{note.notice}</p>
                   </div>
                 )}
