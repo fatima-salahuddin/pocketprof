@@ -373,6 +373,70 @@ class StyleExemplar(TimestampMixin, Base):
                       CheckConstraint("origin IN ('calibration','material')", name="ck_exemplar_origin"))
 
 
+# ---------- assessment analytics and CQI (M6) ----------
+
+class Assessment(TimestampMixin, Base):
+    """One uploaded assessment (FR-12): a quiz, assignment or exam with its question map. Student
+    identifiers in the sheet are turned into student_ref on upload and never stored (Appendix A)."""
+    __tablename__ = "assessments"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    course_id: Mapped[int] = mapped_column(ForeignKey("courses.id", ondelete="CASCADE"), index=True)
+    title: Mapped[str] = mapped_column(String(200))
+    held_on: Mapped[date | None] = mapped_column(Date)
+    created_by: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
+    source_filename: Mapped[str] = mapped_column(String(255))
+    file_hash: Mapped[str] = mapped_column(String(64))
+    n_students: Mapped[int] = mapped_column(Integer)
+    n_questions: Mapped[int] = mapped_column(Integer)
+    questions: Mapped[list[AssessmentQuestion]] = relationship(cascade="all, delete-orphan",
+                                                                order_by="AssessmentQuestion.question_no")
+
+
+class AssessmentQuestion(Base):
+    """The question map: maximum marks, topic and CLO of each question."""
+    __tablename__ = "assessment_questions"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    assessment_id: Mapped[int] = mapped_column(ForeignKey("assessments.id", ondelete="CASCADE"), index=True)
+    question_no: Mapped[int] = mapped_column(Integer)
+    max_marks: Mapped[float] = mapped_column(Float)
+    topic: Mapped[str] = mapped_column(String(200))
+    clo_id: Mapped[int] = mapped_column(ForeignKey("clos.id", ondelete="RESTRICT"))
+    __table_args__ = (UniqueConstraint("assessment_id", "question_no"),
+                      CheckConstraint("max_marks > 0", name="ck_aq_max_marks"))
+
+
+class AssessmentResponse(Base):
+    """One student's marks on one question, under the pseudonym (C-8)."""
+    __tablename__ = "assessment_responses"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    assessment_id: Mapped[int] = mapped_column(ForeignKey("assessments.id", ondelete="CASCADE"), index=True)
+    student_ref: Mapped[str] = mapped_column(String(16))
+    question_no: Mapped[int] = mapped_column(Integer)
+    obtained: Mapped[float] = mapped_column(Float)
+    __table_args__ = (UniqueConstraint("assessment_id", "student_ref", "question_no"),
+                      CheckConstraint("obtained >= 0", name="ck_ar_obtained"))
+
+
+class CQIReport(Base):
+    """The CQI report of one assessment (FR-13). Every number lives in `figures`, computed by code; the
+    model only writes `narrative`, which the numeric guard checked against `figures`. The corrective
+    action is written by the teacher, never generated (AI-G8)."""
+    __tablename__ = "cqi_reports"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    assessment_id: Mapped[int] = mapped_column(ForeignKey("assessments.id", ondelete="CASCADE"), unique=True)
+    figures: Mapped[dict[str, Any]] = mapped_column(JSON)
+    narrative: Mapped[str | None] = mapped_column(Text)
+    narrative_status: Mapped[str] = mapped_column(String(16), default="pending")  # ok | guard_failed | no_model | pending
+    guard_detail: Mapped[str | None] = mapped_column(String(500))
+    corrective_action: Mapped[str | None] = mapped_column(Text)
+    model: Mapped[str | None] = mapped_column(String(160))
+    config_hash: Mapped[str | None] = mapped_column(String(64))
+    prompt_version: Mapped[str | None] = mapped_column(String(32))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(),
+                                                 onupdate=func.now())
+
+
 class QueryLog(Base):
     """Pseudonymous usage log feeding the cohort signal (FR-19). No user_id column by design (C-8)."""
     __tablename__ = "query_log"

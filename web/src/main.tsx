@@ -8,6 +8,7 @@ import type { Role } from "./lib/types";
 import Admin from "./pages/Admin";
 import Chat from "./pages/Chat";
 import Login from "./pages/Login";
+import ContentMix from "./pages/ContentMix";
 import Notes from "./pages/Notes";
 import Practice from "./pages/Practice";
 import StudentCourses from "./pages/StudentCourses";
@@ -46,6 +47,7 @@ createRoot(document.getElementById("root")!).render(
           <Route path="/courses" element={<Guard roles={["student"]}><StudentCourses /></Guard>} />
           <Route path="/courses/:courseId" element={<Guard roles={["student", "teacher", "admin"]}><Chat /></Guard>} />
           <Route path="/courses/:courseId/notes" element={<Guard roles={["student", "teacher", "admin"]}><Notes /></Guard>} />
+          <Route path="/courses/:courseId/mix" element={<Guard roles={["student", "teacher", "admin"]}><ContentMix /></Guard>} />
           <Route path="/courses/:courseId/practice" element={<Guard roles={["student"]}><Practice /></Guard>} />
           <Route path="/teacher" element={<Guard roles={["teacher"]}><TeacherHome /></Guard>} />
           <Route path="/teacher/style" element={<Guard roles={["teacher"]}><TeacherStyle /></Guard>} />

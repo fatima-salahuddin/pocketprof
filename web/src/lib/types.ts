@@ -120,7 +120,7 @@ export interface Problem {
   title: string;
   detail: string;
   status: number;
-  errors?: { field?: string; row?: number; message: string }[];
+  errors?: { field?: string; row?: number | null; sheet?: string; message: string }[];
 }
 
 // ----- notes (M3) -----
@@ -237,4 +237,46 @@ export interface PracticeItem {
   released_at: string | null;
   model: string | null;
   stats: { suppressed: boolean; min_cohort?: number; students?: number; attempts?: number; accuracy?: number | null } | null;
+}
+
+// ----- M6: assessment analytics and CQI (FR-12, FR-13, FR-20) -----
+
+export interface CLO { id: number; code: string; description: string }
+
+export interface AssessmentSummary {
+  id: number; title: string; held_on: string | null; created_at: string; students: number; questions: number;
+  source_filename: string; mean_pct: number | null; clos_met: number | null; clos_total: number | null;
+  narrative_status: "ok" | "guard_failed" | "no_model" | "pending"; has_corrective_action: boolean;
+}
+
+export interface CQIFigures {
+  students: number; questions: number; max_total: number; mean_total: number; mean_pct: number;
+  median_pct: number; min_pct: number; max_pct: number; group_size_27: number;
+  distribution: { band: string; students: number }[];
+  thresholds: { student_pct: number; cohort_target_pct: number };
+  clos: { clo: string; description: string; questions: number[]; mean_pct: number; students_attained: number;
+          attained_pct: number; target_pct: number; met: boolean }[];
+  topics: { topic: string; questions: number[]; mean_pct: number; students_attained: number; attained_pct: number }[];
+  per_question: { question: number; topic: string; clo: string; max_marks: number; mean_marks: number;
+                  difficulty: number; discrimination: number; difficulty_label: string; discrimination_label: string }[];
+  clos_met: number; clos_total: number;
+  cohort_signal: { min_cohort: number;
+                   asked: { topic: string; questions: number; students: number; not_in_material_pct: number }[];
+                   practised: { topic: string; attempts: number; students: number; accuracy_pct: number }[] };
+}
+
+export interface CQIReport {
+  assessment: { id: number; title: string; held_on: string | null; students: number; questions: number; source_filename: string };
+  course: { id: number; code: string; title: string };
+  figures: CQIFigures; narrative: string | null; narrative_status: AssessmentSummary["narrative_status"];
+  guard_detail: string | null; corrective_action: string | null; model: string | null;
+  config_hash: string | null; prompt_version: string | null; updated_at: string;
+}
+
+export interface ContentMix {
+  course: { id: number; code: string; title: string };
+  words: number; theory_words: number; code_words: number; theory_pct: number; code_pct: number; label: string;
+  weeks: { week: number | null; words: number; theory_pct: number; code_pct: number }[];
+  files: { title: string; week: number | null; words: number; theory_pct: number; code_pct: number }[];
+  code_examples: string[];
 }

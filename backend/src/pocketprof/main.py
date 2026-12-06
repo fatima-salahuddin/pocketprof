@@ -14,6 +14,7 @@ from sqlalchemy import text
 from . import __version__
 from .api import (
     routes_admin,
+    routes_analytics,
     routes_auth,
     routes_chat,
     routes_courses,
@@ -87,7 +88,7 @@ def create_app() -> FastAPI:
                        allow_methods=["*"], allow_headers=["*"], expose_headers=["x-request-id"])
     errors.install(app)
     for r in (routes_auth, routes_courses, routes_google, routes_chat, routes_notes, routes_practice,
-              routes_style, routes_insights, routes_admin):
+              routes_style, routes_insights, routes_analytics, routes_admin):
         app.include_router(r.router, prefix="/api/v1")
 
     @app.get("/health", include_in_schema=False)

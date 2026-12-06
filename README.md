@@ -47,7 +47,8 @@ specified in the SRS v1.0 and SDS v1.0, plus phase 2's M3, M4, M5 and M7 (see
 | **M7** Interaction design (direct / step-by-step, full-answer reveal, leak metric) | Done (E6 piloted) | `generation/prompts.py`, `responder.py` |
 | **M8** Access control | Done | `access/` |
 | **M9** Evaluation harness | Done (harness, metrics, `ds-v1` and `modes-v1` query sets) | `evaluation/`, `eval/` |
-| M6 Analytics/CQI | Not started | — |
+| **M6** Analytics and CQI (CLOs, assessment upload, difficulty and discrimination, topic and CLO attainment, guarded narrative, teacher's corrective action, PDF; anonymous cohort signal as formative evidence) | Done | `analytics/`, `api/routes_analytics.py` |
+| Content mix for students (share of a class's material that is theory and code, per week and file; deterministic) | Done | `analytics/content_mix.py` |
 
 ## How it works
 
